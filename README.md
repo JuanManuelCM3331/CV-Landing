@@ -28,7 +28,7 @@
 ## 🛠️ Stack Tecnológico
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,react,angular,tailwind,py,fastapi,django,flask,laravel,php,nodejs,java,kotlin,android,mysql,mssql,mongodb,docker,git,github,jest&perline=12" alt="Stack Tecnológico Completo" />
+  <img src="https://skillicons.dev/icons?i=html,css,js,react,angular,tailwind,nodejs,py,fastapi,django,flask,laravel,php,java,kotlin,androidstudio,mysql,mongodb,sqlite,docker,git,github,jest&perline=12" alt="Stack Tecnológico Completo" />
 </p>
 
 ### 🎨 Frontend & UI
@@ -54,7 +54,7 @@
 ### 📱 Móvil (Android) & Persistencia Local
 | Tecnología | Icono | Descripción / Enfoque |
 | :--- | :---: | :--- |
-| **Jetpack Compose** | <img src="https://skillicons.dev/icons?i=android" width="28" /> | UI declarativa nativa para Android, componentes de diseño Material 3 y estado reactivo. |
+| **Jetpack Compose** | <img src="https://skillicons.dev/icons?i=androidstudio" width="28" /> | UI declarativa nativa para Android, componentes de diseño Material 3 y estado reactivo. |
 | **Room DB** | <img src="https://skillicons.dev/icons?i=sqlite" width="28" /> | Capa de abstracción sobre SQLite para persistencia local robusta y segura en Android. |
 | **Arquitectura MVVM** | — | Separación estricta de responsabilidades (Model-View-ViewModel) y LiveData/StateFlow. |
 | **Offline-First** | — | Sincronización transparente entre base de datos local y APIs remotas (Retrofit). |
@@ -63,7 +63,7 @@
 | Base de Datos | Icono | Descripción / Enfoque |
 | :--- | :---: | :--- |
 | **MySQL** | <img src="https://skillicons.dev/icons?i=mysql" width="28" /> | Diseño relacional, índices, procedimientos, triggers y normalización de datos. |
-| **Microsoft SQL Server** | <img src="https://skillicons.dev/icons?i=mssql" width="28" /> | Transact-SQL, modelado corporativo, vistas, seguridad e integridad referencial. |
+| **Microsoft SQL Server** | <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" width="28" /> | Transact-SQL, modelado corporativo, vistas, seguridad e integridad referencial. |
 | **MongoDB** | <img src="https://skillicons.dev/icons?i=mongodb" width="28" /> | Modelado flexible orientado a documentos JSON/BSON y consultas por agregación. |
 | **Room (SQLite)** | <img src="https://skillicons.dev/icons?i=sqlite" width="28" /> | Persistencia embebida en dispositivos Android con soporte para queries tipadas. |
 
