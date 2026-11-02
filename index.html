@@ -796,7 +796,7 @@
         <p class="text-center my-4"><img id="ghimg" alt="Lenguajes más usados en GitHub"
             class="mx-auto rounded-xl max-w-full" style="display:none"
             src="https://github-readme-stats-one.vercel.app/api/top-langs/?username=JuanManuelCM3331&layout=compact&theme=tokyonight"
-            onload="window.__img=1;this.style.display='block';document.getElementById('gh').hidden=true;var s=document.getElementById('ghs');s.textContent='● tarjeta real de tu README';s.style.color='#22c55e'"
+            onload="window.__img=1;this.style.display='block';document.getElementById('gh').hidden=true;var s=document.getElementById('ghs');s.textContent='● métricas en tiempo real';s.style.color='#22c55e'"
             onerror="this.remove()"></p>
         <div id="gh" class="space-y-3"></div>
       </div>
@@ -983,7 +983,7 @@
         const sum = Object.values(t).reduce((a, b) => a + b, 0); if (!sum) throw 0;
         const top = Object.entries(t).sort((a, b) => b[1] - a[1]).slice(0, 8);
         box.innerHTML = top.map(([k, v]) => { const p = (v * 100 / sum).toFixed(1); return `<div><div class="flex justify-between mono text-sm mb-1"><span>${k}</span><span class="text-[var(--mut)]">${p}%</span></div><div class="h-2 rounded-full" style="background:var(--bd)"><i class="block h-full rounded-full" style="width:${p}%;background:${col[k] || 'var(--a)'}"></i></div></div>` }).join('');
-        if (!window.__img) { st.textContent = '● datos reales en vivo'; st.style.color = '#22c55e' }
+        if (!window.__img) { st.textContent = '● métricas en tiempo real'; st.style.color = '#22c55e' }
       } catch (e) {
         box.innerHTML = '<p class="text-sm text-[var(--mut)]">Aquí se calculan los porcentajes reales con la API de GitHub. Esta vista previa no puede conectarse a GitHub; al alojar la página (GitHub Pages, Netlify, Vercel) se activa sola.</p><div class="flex flex-wrap gap-2 mono text-sm">' + ['PHP', 'HTML', 'Kotlin', 'JavaScript', 'Python'].map(k => `<span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">${k}</span>`).join('') + '</div>';
         if (!window.__img) st.textContent = 'sin conexión a GitHub';
