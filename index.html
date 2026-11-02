@@ -1,322 +1,1121 @@
 <!DOCTYPE html>
-<html lang="es"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Juan M. Cardona · Desarrollador Web</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f6f5f1;--fg:#16161a;--mut:#6b6b76;--card:#ffffffcc;--bd:#16161a1f;--a:#6d28d9;--b:#0891b2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b10;--fg:#ecece8;--mut:#9a9aa8;--card:#14141cb3;--bd:#ffffff1a;--a:#a78bfa;--b:#22d3ee;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b0b10;--fg:#ecece8;--mut:#9a9aa8;--card:#14141cb3;--bd:#ffffff1a;--a:#a78bfa;--b:#22d3ee;color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-.tl li li:before{content:none}
-.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-.card{background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(10px);border-radius:1.25rem}
-.rev{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
-.rev.in{opacity:1;transform:none}
-#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--a),transparent 65%);opacity:.18;transform:translate(-50%,-50%);z-index:0}
-canvas#bg{position:fixed;inset:0;z-index:0;opacity:.55}
-main,header,footer{position:relative;z-index:1}
-.tilt{transition:transform .15s ease-out;transform-style:preserve-3d}
-.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.mq{display:flex;gap:1rem;width:max-content;animation:mq 28s linear infinite}
-.mq:hover{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
-.ring{animation:sp 14s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.tl{border-left:2px dashed var(--bd)}
-.tl li{position:relative}.tl li:before{content:"";position:absolute;left:-1.62rem;top:.55rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--a);box-shadow:0 0 0 4px var(--bd)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
-</style></head>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Juan M. Cardona · Desarrollador Full Stack & Mobile (Android)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --fg: #16161a;
+      --mut: #6b6b76;
+      --card: #ffffffcc;
+      --bd: #16161a1f;
+      --a: #6d28d9;
+      --b: #0891b2;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b0b10;
+        --fg: #ecece8;
+        --mut: #9a9aa8;
+        --card: #14141cb3;
+        --bd: #ffffff1a;
+        --a: #a78bfa;
+        --b: #22d3ee;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b0b10;
+      --fg: #ecece8;
+      --mut: #9a9aa8;
+      --card: #14141cb3;
+      --bd: #ffffff1a;
+      --a: #a78bfa;
+      --b: #22d3ee;
+      color-scheme: dark
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      overflow-x: hidden
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace
+    }
+
+    .tl li li:before {
+      content: none
+    }
+
+    .ic {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .grad {
+      background: linear-gradient(90deg, var(--a), var(--b));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      backdrop-filter: blur(10px);
+      border-radius: 1.25rem
+    }
+
+    .rev {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all .8s cubic-bezier(.2, .8, .2, 1)
+    }
+
+    .rev.in {
+      opacity: 1;
+      transform: none
+    }
+
+    #glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, var(--a), transparent 65%);
+      opacity: .18;
+      transform: translate(-50%, -50%);
+      z-index: 0
+    }
+
+    canvas#bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      opacity: .55
+    }
+
+    main,
+    header,
+    footer {
+      position: relative;
+      z-index: 1
+    }
+
+    .tilt {
+      transition: transform .15s ease-out;
+      transform-style: preserve-3d
+    }
+
+    .blink {
+      animation: bl 1s steps(1) infinite
+    }
+
+    @keyframes bl {
+      50% {
+        opacity: 0
+      }
+    }
+
+    .mq {
+      display: flex;
+      gap: 1rem;
+      width: max-content;
+      animation: mq 28s linear infinite
+    }
+
+    .mq:hover {
+      animation-play-state: paused
+    }
+
+    @keyframes mq {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .ring {
+      animation: sp 14s linear infinite
+    }
+
+    @keyframes sp {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--a), var(--b));
+      transition: width 1.4s cubic-bezier(.2, .8, .2, 1)
+    }
+
+    .tl {
+      border-left: 2px dashed var(--bd)
+    }
+
+    .tl li {
+      position: relative
+    }
+
+    .tl li:before {
+      content: "";
+      position: absolute;
+      left: -1.62rem;
+      top: .55rem;
+      width: .7rem;
+      height: .7rem;
+      border-radius: 50%;
+      background: var(--a);
+      box-shadow: 0 0 0 4px var(--bd)
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+
+      .rev {
+        opacity: 1;
+        transform: none
+      }
+    }
+  </style>
+</head>
+
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
-<symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
-<symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
-<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
-<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
-<symbol id="i-brief" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
-<symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
-<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
-<symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></symbol>
-</defs></svg>
-<canvas id="bg"></canvas><div id="glow"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-dl" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <polyline points="16 18 22 12 16 6" />
+        <polyline points="8 6 2 12 8 18" />
+      </symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+      </symbol>
+      <symbol id="i-box" viewBox="0 0 24 24">
+        <path
+          d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+        <path d="m3.3 7 8.7 5 8.7-5" />
+        <path d="M12 22V12" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path
+          d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" />
+      </symbol>
+      <symbol id="i-brief" viewBox="0 0 24 24">
+        <rect width="20" height="14" x="2" y="7" rx="2" />
+        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path
+          d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      </symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24">
+        <path
+          d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
+        <path d="M8.5 2h7" />
+        <path d="M7 16h10" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <rect width="14" height="20" x="5" y="2" rx="2" />
+        <path d="M12 18h.01" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect width="20" height="16" x="2" y="4" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <polygon
+          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+      </symbol>
+      <symbol id="i-contrast" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 18a6 6 0 0 0 0-12v12z" />
+      </symbol>
+    </defs>
+  </svg>
+  <canvas id="bg"></canvas>
+  <div id="glow"></div>
 
-<nav class="fixed top-0 inset-x-0 z-50 flex justify-center" style="padding-top:calc(env(safe-area-inset-top,0px) + .75rem)">
- <div class="card flex items-center gap-1 px-2 py-1.5 text-sm mono">
-  <a href="#inicio" class="px-3 py-1 rounded-full hover:bg-[var(--bd)]">~/</a>
-  <a href="#proyectos" class="px-3 py-1 rounded-full hover:bg-[var(--bd)]">proyectos</a>
-  <a href="#stack" class="px-3 py-1 rounded-full hover:bg-[var(--bd)] hidden sm:block">stack</a>
-  <a href="#ruta" class="px-3 py-1 rounded-full hover:bg-[var(--bd)] hidden sm:block">ruta</a>
-  <a href="#contacto" class="px-3 py-1 rounded-full hover:bg-[var(--bd)]">contacto</a>
-  <button id="th" class="px-3 py-1 rounded-full hover:bg-[var(--bd)]" aria-label="Cambiar tema"><svg class="ic w-4 h-4"><use href="#i-contrast"/></svg></button>
- </div>
-</nav>
+  <nav class="fixed top-0 inset-x-0 z-50 flex justify-center"
+    style="padding-top:calc(env(safe-area-inset-top,0px) + .75rem)">
+    <div class="card flex items-center gap-1 px-2 py-1.5 text-sm mono">
+      <a href="#inicio" class="px-3 py-1 rounded-full hover:bg-[var(--bd)]">~/</a>
+      <a href="#proyectos" class="px-3 py-1 rounded-full hover:bg-[var(--bd)]">proyectos</a>
+      <a href="#stack" class="px-3 py-1 rounded-full hover:bg-[var(--bd)] hidden sm:block">stack</a>
+      <a href="#ruta" class="px-3 py-1 rounded-full hover:bg-[var(--bd)] hidden sm:block">ruta</a>
+      <a href="#contacto" class="px-3 py-1 rounded-full hover:bg-[var(--bd)]">contacto</a>
+      <button id="th" class="px-3 py-1 rounded-full hover:bg-[var(--bd)]" aria-label="Cambiar tema"><svg
+          class="ic w-4 h-4">
+          <use href="#i-contrast" />
+        </svg></button>
+    </div>
+  </nav>
 
-<header id="inicio" class="min-h-screen flex items-center px-6 pt-24 pb-12">
- <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center w-full">
-  <div>
-   <p class="mono text-sm text-[var(--mut)] mb-4 flex items-center gap-2"><svg class="ic w-4 h-4"><use href="#i-code"/></svg>&lt;hola mundo /&gt;</p>
-   <h1 class="text-5xl sm:text-7xl font-bold leading-[1.02]">Juan M.<br><span class="grad">Cardona</span></h1>
-   <p class="mono text-xl sm:text-2xl mt-6 h-8"><span id="typed"></span><span class="blink">▍</span></p>
-   <p class="mt-6 text-[var(--mut)] max-w-md text-lg">Estudiante de Tecnología en Análisis y Desarrollo de Software en el SENA. Me gusta resolver problemas reales con código, automatizar tareas y aprender algo nuevo cada semana.</p>
-   <div class="mt-8 flex flex-wrap gap-3">
-    <a href="#proyectos" class="px-6 py-3 rounded-full font-semibold text-white" style="background:linear-gradient(90deg,var(--a),var(--b))">Ver proyectos →</a>
-    <a href="https://github.com/JuanManuelCM3331" target="_blank" rel="noopener" class="card px-6 py-3 font-semibold !rounded-full">GitHub ↗</a>
-    <button type="button" class="js-pdf card px-6 py-3 font-semibold !rounded-full inline-flex items-center gap-2"><svg class="ic w-4 h-4"><use href="#i-dl"/></svg><span>Descargar CV (PDF)</span></button>
-   </div>
-   <div class="mt-10 grid grid-cols-3 gap-3 max-w-md">
-    <div class="card p-4"><div class="text-3xl font-bold grad" data-n="9">0</div><div class="text-xs text-[var(--mut)]">tecnologías</div></div>
-    <div class="card p-4"><div class="text-3xl font-bold grad" data-n="28">0</div><div class="text-xs text-[var(--mut)]">repositorios</div></div>
-    <div class="card p-4"><div class="text-3xl font-bold grad" data-n="5">0</div><div class="text-xs text-[var(--mut)]">proyectos top</div></div>
-   </div>
-  </div>
-  <div class="flex justify-center" style="perspective:900px">
-   <div id="ph" class="tilt relative w-72 h-72 sm:w-96 sm:h-96">
-    <div class="ring absolute -inset-3 rounded-full" style="background:conic-gradient(from 0deg,var(--a),var(--b),transparent 60%,var(--a))"></div>
-    <div class="absolute inset-0 rounded-full" style="background:var(--bg)"></div>
-    <img src="data:image/jpeg;base64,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" alt="Foto de Juan M. Cardona" class="absolute inset-1.5 w-[calc(100%-12px)] h-[calc(100%-12px)] rounded-full object-cover" style="transform:translateZ(40px)">
-    <span class="card mono absolute -bottom-3 -left-2 px-3 py-1.5 text-xs" style="transform:translateZ(80px)"><svg class="ic w-3.5 h-3.5 inline -mt-0.5 mr-1"><use href="#i-zap"/></svg>React · Tailwind</span>
-    <span class="card mono absolute top-6 -right-4 px-3 py-1.5 text-xs" style="transform:translateZ(70px)"><svg class="ic w-3.5 h-3.5 inline -mt-0.5 mr-1"><use href="#i-box"/></svg>Docker</span>
-   </div>
-  </div>
- </div>
-</header>
+  <header id="inicio" class="min-h-screen flex items-center px-6 pt-24 pb-12">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center w-full">
+      <div>
+        <p class="mono text-sm text-[var(--mut)] mb-4 flex items-center gap-2"><svg class="ic w-4 h-4">
+            <use href="#i-code" />
+          </svg>&lt;desarrollador_full_stack /&gt;</p>
+        <h1 class="text-5xl sm:text-7xl font-bold leading-[1.02]">Juan M.<br><span class="grad">Cardona</span></h1>
+        <p class="mono text-xl sm:text-2xl mt-6 h-8"><span id="typed"></span><span class="blink">▍</span></p>
+        <p class="mt-6 text-[var(--mut)] max-w-md text-lg">Desarrollador Full Stack y Móvil enfocado en la construcción
+          de software escalable, modular y confiable. Experiencia en arquitecturas web modernas con React y Angular,
+          APIs RESTful con Python, Node.js y PHP, desarrollo nativo Android con Jetpack Compose y contenerización con
+          Docker.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#proyectos" class="px-6 py-3 rounded-full font-semibold text-white"
+            style="background:linear-gradient(90deg,var(--a),var(--b))">Ver proyectos →</a>
+          <a href="https://github.com/JuanManuelCM3331" target="_blank" rel="noopener"
+            class="card px-6 py-3 font-semibold !rounded-full">GitHub ↗</a>
+          <button type="button"
+            class="js-pdf card px-6 py-3 font-semibold !rounded-full inline-flex items-center gap-2"><svg
+              class="ic w-4 h-4">
+              <use href="#i-dl" />
+            </svg><span>Descargar CV (PDF)</span></button>
+        </div>
+        <div class="mt-10 grid grid-cols-3 gap-3 max-w-md">
+          <div class="card p-4">
+            <div class="text-3xl font-bold grad" data-n="20">0</div>
+            <div class="text-xs text-[var(--mut)]">tecnologías clave</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-3xl font-bold grad" data-n="28">0</div>
+            <div class="text-xs text-[var(--mut)]">repositorios</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-3xl font-bold grad" data-n="5">0</div>
+            <div class="text-xs text-[var(--mut)]">proyectos top</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center" style="perspective:900px">
+        <div id="ph" class="tilt relative w-72 h-72 sm:w-96 sm:h-96">
+          <div class="ring absolute -inset-3 rounded-full"
+            style="background:conic-gradient(from 0deg,var(--a),var(--b),transparent 60%,var(--a))"></div>
+          <div class="absolute inset-0 rounded-full" style="background:var(--bg)"></div>
+          <img
+            src="data:image/jpeg;base64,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"
+            alt="Foto de Juan M. Cardona"
+            class="absolute inset-1.5 w-[calc(100%-12px)] h-[calc(100%-12px)] rounded-full object-cover"
+            style="transform:translateZ(40px)">
+          <span
+            class="card mono absolute -bottom-3 -left-2 px-3 py-1.5 text-xs flex items-center gap-1.5 shadow-lg border border-[var(--bd)]"
+            style="transform:translateZ(80px)"><img src="https://skillicons.dev/icons?i=react,kotlin"
+              alt="Full Stack & Android" class="h-4 inline rounded" /><span>Full Stack & Android</span></span>
+          <span
+            class="card mono absolute top-6 -right-4 px-3 py-1.5 text-xs flex items-center gap-1.5 shadow-lg border border-[var(--bd)]"
+            style="transform:translateZ(70px)"><img src="https://skillicons.dev/icons?i=docker,fastapi"
+              alt="Docker & APIs" class="h-4 inline rounded" /><span>Docker · APIs</span></span>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<main class="px-6">
-<section id="sobre" class="max-w-6xl mx-auto pt-4 pb-8">
- <div class="grid md:grid-cols-3 gap-6">
-  <div class="card p-6 rev md:col-span-2"><h2 class="text-3xl font-bold mb-3">Sobre <span class="grad">mí</span></h2>
-   <p class="text-[var(--mut)] text-lg leading-relaxed">Estudiante de Tecnología en Análisis y Desarrollo de Software, con formación en fundamentos de programación y desarrollo web. Cuento con conocimientos en lógica de programación, estructuras de control (bucles y ciclos), modelado básico de datos y manejo de bases de datos relacionales y no relacionales como MySQL y MongoDB.</p></div>
-  <div class="card p-6 rev space-y-4 text-sm">
-   <div><p class="mono text-xs text-[var(--a)]">DIRECCIÓN</p><p>Cra 71 #37-350, Itagüí, Antioquia</p></div>
-   <div><p class="mono text-xs text-[var(--a)]">CORREO ELECTRÓNICO</p><a href="mailto:juanma3331@gmail.com" class="hover:underline">juanma3331@gmail.com</a></div>
-   <div><p class="mono text-xs text-[var(--a)]">GITHUB</p><a href="https://github.com/JuanManuelCM3331" target="_blank" rel="noopener" class="hover:underline">JuanManuelCM3331</a></div>
-  </div>
- </div>
-</section>
-<section class="max-w-6xl mx-auto py-16 rev">
- <div class="card mono p-5 sm:p-6 text-sm leading-relaxed">
-  <div class="flex gap-1.5 mb-4"><i class="w-3 h-3 rounded-full bg-red-400"></i><i class="w-3 h-3 rounded-full bg-yellow-400"></i><i class="w-3 h-3 rounded-full bg-green-400"></i></div>
-  <p><span class="grad">juan@cv</span>:<span class="text-[var(--b)]">~</span>$ cat actualmente.txt</p>
-  <p class="text-[var(--mut)]">trabajando_en → aplicar lo aprendido en desarrollo web</p>
-  <p class="text-[var(--mut)]">aprendiendo → Laravel, DevOps y ciberseguridad</p>
-  <p class="text-[var(--mut)]">frameworks → Tailwind, React, Django/Flask, Laravel</p>
-  <p class="mt-2"><span class="grad">juan@cv</span>:<span class="text-[var(--b)]">~</span>$ <span id="cmd" class="text-[var(--mut)]">prueba escribir: help</span></p>
-  <input id="ci" class="mt-3 w-full bg-transparent border-b border-[var(--bd)] outline-none py-1 mono" placeholder="escribe un comando y Enter (help)" autocomplete="off" aria-label="Terminal">
-  <pre id="out" class="mt-3 whitespace-pre-wrap text-[var(--a)]"></pre>
- </div>
-</section>
+  <main class="px-6">
+    <section id="sobre" class="max-w-6xl mx-auto pt-4 pb-8">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card p-6 rev md:col-span-2">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full text-xs mono font-semibold"
+              style="background:linear-gradient(90deg,var(--a),var(--b));color:#fff">Perfil Profesional</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs mono border border-[var(--bd)] text-[var(--mut)]">Full Stack
+              & Mobile</span>
+          </div>
+          <h2 class="text-3xl font-bold mb-3">Sobre <span class="grad">mí</span></h2>
+          <p class="text-[var(--mut)] text-lg leading-relaxed mb-4">
+            Soy un <strong class="text-[var(--fg)]">Desarrollador Full Stack y Móvil</strong> enfocado en crear
+            soluciones tecnológicas integrales, modernas y de alto rendimiento. Mi experiencia abarca el ciclo de vida
+            completo de desarrollo: desde el diseño e implementación de interfaces intuitivas y responsivas con <strong
+              class="text-[var(--fg)]">React, Angular y Tailwind CSS</strong>, hasta la construcción de backends sólidos
+            y APIs RESTful escalables con <strong class="text-[var(--fg)]">Python (FastAPI, Django, Flask), Node.js, PHP
+              (Laravel) y Java</strong>.
+          </p>
+          <p class="text-[var(--mut)] text-base leading-relaxed">
+            En el ecosistema móvil, desarrollo aplicaciones nativas para <strong class="text-[var(--fg)]">Android con
+              Jetpack Compose y Kotlin</strong>, integrando persistencia local offline-first con <strong
+              class="text-[var(--fg)]">Room DB</strong>. Aplico rigurosas buenas prácticas de ingeniería como
+            contenerización con <strong class="text-[var(--fg)]">Docker</strong>, diseño de <strong
+              class="text-[var(--fg)]">pruebas unitarias</strong> automatizadas para web y Android, redacción de
+            documentación técnica clara (OpenAPI/Swagger) y control de versiones colaborativo con <strong
+              class="text-[var(--fg)]">Git y GitHub</strong>.
+          </p>
+        </div>
+        <div class="card p-6 rev space-y-4 text-sm">
+          <div>
+            <p class="mono text-xs text-[var(--a)]">ROL PRINCIPAL</p>
+            <p class="font-semibold">Full Stack & Mobile Developer</p>
+          </div>
+          <div>
+            <p class="mono text-xs text-[var(--a)]">UBICACIÓN</p>
+            <p>Cra 71 #37-350, Itagüí, Antioquia</p>
+          </div>
+          <div>
+            <p class="mono text-xs text-[var(--a)]">CORREO ELECTRÓNICO</p><a href="mailto:juanma3331@gmail.com"
+              class="hover:underline">juanma3331@gmail.com</a>
+          </div>
+          <div>
+            <p class="mono text-xs text-[var(--a)]">GITHUB</p><a href="https://github.com/JuanManuelCM3331"
+              target="_blank" rel="noopener" class="hover:underline">github.com/JuanManuelCM3331</a>
+          </div>
+          <div>
+            <p class="mono text-xs text-[var(--a)]">LINKEDIN</p><a
+              href="https://www.linkedin.com/in/juan-manuel-cardona-molina-b0958a311/" target="_blank" rel="noopener"
+              class="hover:underline">Juan Manuel Cardona Molina ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="max-w-6xl mx-auto py-16 rev">
+      <div class="card mono p-5 sm:p-6 text-sm leading-relaxed">
+        <div class="flex gap-1.5 mb-4"><i class="w-3 h-3 rounded-full bg-red-400"></i><i
+            class="w-3 h-3 rounded-full bg-yellow-400"></i><i class="w-3 h-3 rounded-full bg-green-400"></i></div>
+        <p><span class="grad">juan@cv</span>:<span class="text-[var(--b)]">~</span>$ cat perfil.json</p>
+        <pre class="text-[var(--mut)] overflow-x-auto text-xs sm:text-sm mt-1">{
+  "rol": "Desarrollador Full Stack & Mobile (Android)",
+  "frontend": ["React", "Angular", "Tailwind CSS", "JavaScript ES6+", "HTML5/CSS3"],
+  "backend": ["Python (FastAPI, Django, Flask)", "Node.js", "PHP (Laravel)", "Java", "Kotlin"],
+  "mobile": ["Android SDK (Jetpack Compose)", "Kotlin", "Room DB (Offline-First)", "MVVM"],
+  "databases": ["MySQL", "SQL Server", "MongoDB", "Room (SQLite)"],
+  "devops_testing": ["Docker (Contenedores)", "Git & GitHub", "Tests Unitarios (Android & Web)", "Documentación Técnica"],
+  "disponibilidad": "Prácticas y Oportunidades Laborales Full Stack / Mobile"
+}</pre>
+        <p class="mt-3"><span class="grad">juan@cv</span>:<span class="text-[var(--b)]">~</span>$ <span id="cmd"
+            class="text-[var(--mut)]">prueba escribir: help</span></p>
+        <input id="ci" class="mt-3 w-full bg-transparent border-b border-[var(--bd)] outline-none py-1 mono"
+          placeholder="escribe un comando y Enter (help, skills, stack, proyectos, devops, contacto)" autocomplete="off"
+          aria-label="Terminal">
+        <pre id="out" class="mt-3 whitespace-pre-wrap text-[var(--a)]"></pre>
+      </div>
+    </section>
 
-<section id="proyectos" class="max-w-6xl mx-auto py-16">
- <h2 class="text-4xl sm:text-5xl font-bold rev">Proyectos <span class="grad">destacados</span></h2>
- <p class="text-[var(--mut)] mt-3 rev">Los que más me enorgullecen en GitHub. Pasa el cursor, tienen vida propia.</p>
- <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10" style="perspective:1000px">
-  <a href="https://github.com/JuanManuelCM3331/NewMediTrack" target="_blank" rel="noopener" class="card tilt p-6 rev block">
-   <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10"><use href="#i-heart"/></svg></div><h3 class="text-2xl font-bold">MediTrack</h3>
-   <p class="text-[var(--mut)] mt-2">Proyecto web de seguimiento médico construido con HTML y diseño enfocado en claridad visual.</p>
-   <div class="mt-5 flex gap-2 mono text-xs"><span class="px-2 py-1 rounded-full border border-[var(--bd)]">HTML</span><span class="px-2 py-1 rounded-full border border-[var(--bd)]">CSS</span></div>
-   <p class="mt-5 text-sm grad font-semibold">Ver repo ↗</p></a>
-  <a href="https://github.com/JuanManuelCM3331/Youth-Employment-Bridge" target="_blank" rel="noopener" class="card tilt p-6 rev block">
-   <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10"><use href="#i-brief"/></svg></div><h3 class="text-2xl font-bold">Youth Employment Bridge</h3>
-   <p class="text-[var(--mut)] mt-2">Prototipo funcional de un portal de empleos que conecta a jóvenes con oportunidades laborales.</p>
-   <div class="mt-5 flex gap-2 mono text-xs"><span class="px-2 py-1 rounded-full border border-[var(--bd)]">PHP</span><span class="px-2 py-1 rounded-full border border-[var(--bd)]">MySQL</span><span class="px-2 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1"><svg class="ic w-3 h-3"><use href="#i-star"/></svg>1</span></div>
-   <p class="mt-5 text-sm grad font-semibold">Ver repo ↗</p></a>
-  <a href="https://github.com/JuanManuelCM3331/New-Gestion-Aprendices" target="_blank" rel="noopener" class="card tilt p-6 rev block">
-   <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10"><use href="#i-shield"/></svg></div><h3 class="text-2xl font-bold">Gestión de Aprendices</h3>
-   <p class="text-[var(--mut)] mt-2">Sistema de gestión de aprendices, instructores y observaciones, con enfoque en ciberseguridad y DevOps.</p>
-   <div class="mt-5 flex gap-2 mono text-xs"><span class="px-2 py-1 rounded-full border border-[var(--bd)]">PHP</span><span class="px-2 py-1 rounded-full border border-[var(--bd)]">DevOps</span><span class="px-2 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1"><svg class="ic w-3 h-3"><use href="#i-star"/></svg>1</span></div>
-   <p class="mt-5 text-sm grad font-semibold">Ver repo ↗</p></a>
-  <a href="https://github.com/Ficha-3223875/Prestamo_Lab_CTMA" target="_blank" rel="noopener" class="card tilt p-6 rev block">
-   <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10"><use href="#i-flask"/></svg></div><h3 class="text-2xl font-bold">PréstamoLab CTMA</h3>
-   <p class="text-[var(--mut)] mt-2">App Android para gestionar préstamos de equipos en un ambiente de aprendizaje: catálogo, solicitudes y cancelaciones con 8 reglas de negocio validadas.</p>
-   <div class="mt-5 flex flex-wrap gap-2 mono text-xs"><span class="px-2 py-1 rounded-full border border-[var(--bd)]">Kotlin</span><span class="px-2 py-1 rounded-full border border-[var(--bd)]">Jetpack Compose</span><span class="px-2 py-1 rounded-full border border-[var(--bd)]">MVVM</span><span class="px-2 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1"><svg class="ic w-3 h-3"><use href="#i-star"/></svg>1</span></div>
-   <p class="mt-5 text-sm grad font-semibold">Ver repo ↗</p></a>
-  <a href="https://github.com/Ficha-3223875-FormacionCTMA/Laboratorio_Android_FormacionCTMA" target="_blank" rel="noopener" class="card tilt p-6 rev block">
-   <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10"><use href="#i-phone"/></svg></div><h3 class="text-2xl font-bold">ReportaCTMA</h3>
-   <p class="text-[var(--mut)] mt-2">Proyecto integrador Android offline-first: CRUD de actividades formativas, búsqueda en tiempo real, tema claro/oscuro y sincronización con API REST.</p>
-   <div class="mt-5 flex flex-wrap gap-2 mono text-xs"><span class="px-2 py-1 rounded-full border border-[var(--bd)]">Kotlin</span><span class="px-2 py-1 rounded-full border border-[var(--bd)]">Room</span><span class="px-2 py-1 rounded-full border border-[var(--bd)]">Retrofit</span><span class="px-2 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1"><svg class="ic w-3 h-3"><use href="#i-star"/></svg>1</span></div>
-   <p class="mt-5 text-sm grad font-semibold">Ver repo ↗</p></a>
- </div>
-</section>
+    <section id="proyectos" class="max-w-6xl mx-auto py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4 rev">
+        <div>
+          <p class="mono text-sm text-[var(--a)] mb-2 flex items-center gap-2"><svg class="ic w-4 h-4">
+              <use href="#i-brief" />
+            </svg>PORTAFOLIO DE SOFTWARE</p>
+          <h2 class="text-4xl sm:text-5xl font-bold">Proyectos <span class="grad">destacados</span></h2>
+        </div>
+        <p class="text-[var(--mut)] max-w-md text-sm">Aplicaciones completas con código limpio, arquitectura escalable y
+          buenas prácticas disponibles en GitHub.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10" style="perspective:1000px">
 
-<section id="stack" class="max-w-6xl mx-auto py-16">
- <h2 class="text-4xl sm:text-5xl font-bold rev">Mi <span class="grad">stack</span></h2>
- <div class="grid md:grid-cols-2 gap-6 mt-10">
-  <div class="card p-6 rev">
-   <h3 class="font-bold text-xl mb-4">Habilidades</h3>
-   <div class="flex flex-wrap gap-2 mono text-sm mb-6"><span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">HTML</span><span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">CSS</span><span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">JavaScript</span><span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">React.js</span><span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">Tailwind CSS</span><span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">Python</span><span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">Git y control de versiones</span><span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">Docker - DevOps</span><span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">PHP</span></div>
-   <h3 class="font-bold text-xl mb-4">Bases de datos y más</h3>
-   <div class="flex flex-wrap gap-2 mono text-sm" id="chips"></div>
-   <p class="mt-6 text-[var(--mut)] text-sm">Cursos complementarios: Conceptualización del Lenguaje de Programación C++ y Variables y Estructuras de Control en la Programación Orientada a Objetos: Java.</p>
-  </div>
- <div class="card p-6 rev md:order-first">
-  <div class="flex items-center justify-between flex-wrap gap-2 mb-4"><h3 class="font-bold text-xl">Lenguajes en mi GitHub</h3><span id="ghs" class="mono text-xs px-2 py-1 rounded-full border border-[var(--bd)] text-[var(--mut)]">cargando…</span></div>
-  <p class="text-center"><img id="ghimg" alt="Lenguajes más usados en GitHub" class="mx-auto rounded-xl max-w-full" style="display:none" src="https://github-readme-stats-one.vercel.app/api/top-langs/?username=JuanManuelCM3331&layout=compact&theme=tokyonight" onload="window.__img=1;this.style.display='block';document.getElementById('gh').hidden=true;var s=document.getElementById('ghs');s.textContent='● tarjeta real de tu README';s.style.color='#22c55e'" onerror="this.remove()"></p>
-  <div id="gh" class="space-y-3"></div>
- </div>
- </div>
- <div class="overflow-hidden mt-10 rev" style="mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)">
-  <div class="mq mono text-2xl font-semibold" id="mq"></div>
- </div>
-</section>
+        <a href="https://github.com/JuanManuelCM3331/NewMediTrack" target="_blank" rel="noopener"
+          class="card tilt p-6 rev block">
+          <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
+              <use href="#i-heart" />
+            </svg></div>
+          <h3 class="text-2xl font-bold">MediTrack</h3>
+          <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">Plataforma web para seguimiento de citas,
+            tratamientos y métricas de salud con interfaz reactiva, moderna y accesible.</p>
+          <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=react" class="w-3.5 h-3.5 rounded-sm" />React</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=tailwind" class="w-3.5 h-3.5 rounded-sm" />Tailwind</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=js" class="w-3.5 h-3.5 rounded-sm" />JS</span>
+          </div>
+          <p class="mt-5 text-sm grad font-semibold">Ver repo en GitHub ↗</p>
+        </a>
 
-<section id="ruta" class="max-w-6xl mx-auto py-16">
- <h2 class="text-4xl sm:text-5xl font-bold rev">Mi <span class="grad">ruta</span></h2>
- <div class="grid md:grid-cols-2 gap-12 mt-10">
-  <div>
-   <p class="mono text-sm text-[var(--a)] mb-6 rev">EXPERIENCIA</p>
-   <ul class="tl ml-3 pl-8 space-y-10">
-    <li class="rev"><p class="mono text-sm text-[var(--a)]">2026 – Presente</p><h3 class="text-xl font-bold">Desarrollador Junior FrontEnd en Formación</h3><ul class="mt-2 space-y-1.5 text-[var(--mut)] list-disc pl-5 text-sm"><li>Desarrollo de páginas web básicas utilizando HTML, CSS, JavaScript y PHP.</li><li>Aplicación de lógica de programación para ejercicios y pequeños proyectos prácticos.</li><li>Creación y consulta de bases de datos en MySQL y MongoDB.</li><li>Participación en trabajos en equipo relacionadas con software.</li><li>Apoyo en pruebas y corrección de errores en los proyectos realizados.</li></ul></li>
-    <li class="rev"><p class="mono text-sm text-[var(--a)]">2025</p><h3 class="text-xl font-bold">Prácticas Formativas</h3><ul class="mt-2 space-y-1.5 text-[var(--mut)] list-disc pl-5 text-sm"><li>Elaboración de ejercicios de programación aplicando ciclos, condicionales y estructuras de datos.</li><li>Diseño de interfaces sencillas enfocadas en organización y claridad visual.</li><li>Desarrollo de pequeños sistemas en consola para gestión de información.</li><li>Documentación básica de los proyectos realizados durante la formación.</li></ul></li>
-   </ul>
-  </div>
-  <div>
-   <p class="mono text-sm text-[var(--a)] mb-6 rev">EDUCACIÓN</p>
-   <ul class="tl ml-3 pl-8 space-y-10">
-    <li class="rev"><p class="mono text-sm text-[var(--a)]">Cursando</p><h3 class="text-xl font-bold">Servicio Nacional de Aprendizaje (SENA)</h3><p class="text-[var(--mut)] mt-1 text-sm">Tecnología en Análisis y Desarrollo de Software</p></li>
-    <li class="rev"><p class="mono text-sm text-[var(--a)]">Cursos complementarios</p><ul class="mt-2 space-y-1.5 text-[var(--mut)] list-disc pl-5 text-sm"><li>Conceptualización del Lenguaje de Programación C++</li><li>Variables y Estructuras de Control en la Programación Orientada a Objetos: Java</li></ul></li>
-    <li class="rev"><p class="mono text-sm text-[var(--a)]">Diciembre 6 del 2024</p><h3 class="text-xl font-bold">Bachiller Técnico en Operación de Eventos</h3><p class="text-[var(--mut)] mt-1 text-sm">Institución Educativa Esteban Ochoa · I.E. Esteban Ochoa</p></li>
-    <li class="rev"><p class="mono text-sm text-[var(--a)]">Diciembre 6 del 2024</p><h3 class="text-xl font-bold">Técnico en Operación de Eventos</h3><p class="text-[var(--mut)] mt-1 text-sm">SENA</p></li>
-   </ul>
-  </div>
- </div>
-</section>
+        <a href="https://github.com/JuanManuelCM3331/Youth-Employment-Bridge" target="_blank" rel="noopener"
+          class="card tilt p-6 rev block">
+          <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
+              <use href="#i-brief" />
+            </svg></div>
+          <h3 class="text-2xl font-bold">Youth Employment Bridge</h3>
+          <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">Portal web full stack que conecta a jóvenes con
+            ofertas de empleo: gestión de vacantes, postulaciones y panel administrativo con backend relacional.</p>
+          <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=laravel" class="w-3.5 h-3.5 rounded-sm" />Laravel / PHP</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=mysql" class="w-3.5 h-3.5 rounded-sm" />MySQL</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=js" class="w-3.5 h-3.5 rounded-sm" />JS</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1"><svg
+                class="ic w-3 h-3">
+                <use href="#i-star" />
+              </svg>1</span>
+          </div>
+          <p class="mt-5 text-sm grad font-semibold">Ver repo en GitHub ↗</p>
+        </a>
 
-<section id="contacto" class="max-w-4xl mx-auto py-24 text-center rev">
- <h2 class="text-4xl sm:text-6xl font-bold">¿Construimos algo <span class="grad">juntos</span>?</h2>
- <p class="text-[var(--mut)] mt-4">Estoy abierto a prácticas, proyectos y oportunidades como desarrollador junior.</p>
- <div class="mt-8 flex flex-wrap justify-center gap-3">
-  <a href="mailto:juanma3331@gmail.com" class="px-6 py-3 rounded-full font-semibold text-white" style="background:linear-gradient(90deg,var(--a),var(--b))"><svg class="ic w-4 h-4 inline -mt-0.5 mr-1.5"><use href="#i-mail"/></svg>juanma3331@gmail.com</a>
-  <a href="https://github.com/JuanManuelCM3331" target="_blank" rel="noopener" class="card px-6 py-3 font-semibold !rounded-full">GitHub</a>
-  <a href="https://www.linkedin.com/in/juan-manuel-cardona-molina-b0958a311/" target="_blank" rel="noopener" class="card px-6 py-3 font-semibold !rounded-full">LinkedIn</a>
-  <button type="button" class="js-pdf card px-6 py-3 font-semibold !rounded-full inline-flex items-center gap-2"><svg class="ic w-4 h-4"><use href="#i-dl"/></svg><span>Descargar CV (PDF)</span></button>
- </div>
- <p class="mono text-xs text-[var(--mut)] mt-4"><svg class="ic w-3.5 h-3.5 inline -mt-0.5 mr-1"><use href="#i-pin"/></svg>Cra 71 #37-350, Itagüí, Antioquia</p>
-</section>
-</main>
-<footer class="text-center py-8 mono text-xs text-[var(--mut)]">© 2026 Juan M. Cardona · hecho con Tailwind + JavaScript</footer>
+        <a href="https://github.com/JuanManuelCM3331/New-Gestion-Aprendices" target="_blank" rel="noopener"
+          class="card tilt p-6 rev block">
+          <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
+              <use href="#i-shield" />
+            </svg></div>
+          <h3 class="text-2xl font-bold">Gestión de Aprendices</h3>
+          <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">Sistema administrativo para gestión de aprendices e
+            instructores, contenedorizado con Docker y diseñado bajo principios de ciberseguridad y DevOps.</p>
+          <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=docker" class="w-3.5 h-3.5 rounded-sm" />Docker</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=php" class="w-3.5 h-3.5 rounded-sm" />PHP</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=mysql" class="w-3.5 h-3.5 rounded-sm" />MySQL</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1"><svg
+                class="ic w-3 h-3">
+                <use href="#i-star" />
+              </svg>1</span>
+          </div>
+          <p class="mt-5 text-sm grad font-semibold">Ver repo en GitHub ↗</p>
+        </a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script>
-const $=s=>document.querySelector(s);
-// tema
-const R=document.documentElement;
-$('#th').onclick=()=>{const d=getComputedStyle(R).getPropertyValue('--bg').trim()==='#0b0b10';R.dataset.theme=d?'light':'dark'};
-// typing
-const roles=['Desarrollador Web','FrontEnd Junior','Apasionado por React','Futuro full-stack'];
-let ri=0,ci=0,del=false;
-(function ty(){const t=roles[ri];$('#typed').textContent=t.slice(0,ci);
- if(!del&&ci===t.length){del=true;return setTimeout(ty,1400)}
- if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
- ci+=del?-1:1;setTimeout(ty,del?40:85)})();
-// stack
-const bars=[['HTML',90],['CSS',88],['JavaScript',78],['React.js',70],['Tailwind CSS',82],['PHP',72],['Python',68],['Git',75],['Docker · DevOps',55]];
-bars.map(([n,v])=>`<div><div class="flex justify-between mono text-sm mb-1"><span>${n}</span><span class="text-[var(--mut)]">${v}%</span></div><div class="bar h-2 rounded-full" style="background:var(--bd)"><i data-w="${v}"></i></div></div>`).join('');
-$('#chips').innerHTML=['Kotlin','Jetpack Compose','Android','Room','Retrofit','MySQL','MongoDB','SQLite','Java','C++','Laravel','Django','Flask','Angular','Figma','Node.js','VS Code'].map(t=>`<span class="px-3 py-1.5 rounded-full border border-[var(--bd)] hover:border-[var(--a)] hover:-translate-y-1 transition">${t}</span>`).join('');
-const mq=['HTML','CSS','JavaScript','React','Tailwind','PHP','Python','Git','Docker','Kotlin','Android','MySQL','MongoDB'].map(t=>`<span class="card px-6 py-3">${t}</span>`).join('');
-$('#mq').innerHTML=mq+mq;
-// reveal + contadores + barras
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rev').forEach((e,i)=>{e.style.transitionDelay=(i%3)*90+'ms';io.observe(e)});
-document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;let c=0;const s=setInterval(()=>{c++;el.textContent=c;if(c>=n)clearInterval(s)},900/n)});
-// estadísticas reales de GitHub (en vivo)
-(async()=>{const box=$('#gh'),st=$('#ghs');
- const col={PHP:'#8892bf',HTML:'#e34c26',CSS:'#7c5cff',JavaScript:'#f1e05a',Kotlin:'#A97BFF',Java:'#b07219',Python:'#3572A5',Blade:'#f7523f',TypeScript:'#3178c6','C++':'#f34b7d'};
- try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
-  const rs=await (await fetch('https://api.github.com/users/JuanManuelCM3331/repos?per_page=100',{signal:ctl.signal})).json();
-  if(!Array.isArray(rs))throw 0;
-  const urls=rs.filter(r=>!r.fork).map(r=>r.languages_url).concat(['Ficha-3223875/Prestamo_Lab_CTMA','Ficha-3223875-FormacionCTMA/Laboratorio_Android_FormacionCTMA'].map(x=>`https://api.github.com/repos/${x}/languages`));
-  const out=await Promise.allSettled(urls.map(u=>fetch(u).then(r=>r.json())));
-  const t={};out.forEach(o=>{if(o.status==='fulfilled')for(const k in o.value)if(typeof o.value[k]==='number')t[k]=(t[k]||0)+o.value[k]});
-  const sum=Object.values(t).reduce((a,b)=>a+b,0);if(!sum)throw 0;
-  const top=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  box.innerHTML=top.map(([k,v])=>{const p=(v*100/sum).toFixed(1);return `<div><div class="flex justify-between mono text-sm mb-1"><span>${k}</span><span class="text-[var(--mut)]">${p}%</span></div><div class="h-2 rounded-full" style="background:var(--bd)"><i class="block h-full rounded-full" style="width:${p}%;background:${col[k]||'var(--a)'}"></i></div></div>`}).join('');
-  if(!window.__img){st.textContent='● datos reales en vivo';st.style.color='#22c55e'}
- }catch(e){
-  box.innerHTML='<p class="text-sm text-[var(--mut)]">Aquí se calculan los porcentajes reales con la API de GitHub. Esta vista previa no puede conectarse a GitHub; al alojar la página (GitHub Pages, Netlify, Vercel) se activa sola.</p><div class="flex flex-wrap gap-2 mono text-sm">'+['PHP','HTML','Kotlin'].map(k=>`<span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">${k}</span>`).join('')+'</div>';
-  if(!window.__img)st.textContent='sin conexión a GitHub';}
-})();
-function buildCvPdf(jsPDF,photo){
- const doc=new jsPDF({unit:'mm',format:'a4'});
- const W=210,H=297,M=16;let y=0;
- const C={ink:[26,26,34],mut:[85,85,100],acc:[109,40,217]};
- const lh=s=>s*0.45;
- const ensure=h=>{if(y+h>H-12){doc.addPage();y=M}};
- // cabecera
- doc.setFillColor(24,22,36);doc.rect(0,0,W,54,'F');
- doc.setFillColor(167,139,250);doc.circle(W-M-17,27,17.4,'F');
- if(photo)doc.addImage(photo,'PNG',W-M-34,10,34,34*1);
- doc.setFont('helvetica','bold');doc.setFontSize(27);doc.setTextColor(255,255,255);doc.text('Juan M. Cardona',M,22);
- doc.setFontSize(12);doc.setTextColor(167,139,250);doc.text('DESARROLLADOR WEB',M,30);
- doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(225,225,235);
- doc.text('Dirección: Cra 71 #37-350, Itagüí, Antioquia',M,38);
- doc.text('Correo electrónico: juanma3331@gmail.com',M,43);
- doc.text('GitHub: JuanManuelCM3331',M,48);
- y=64;
- const section=t=>{ensure(30);y+=6;doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...C.acc);doc.text(t,M,y);doc.setDrawColor(...C.acc);doc.setLineWidth(.4);doc.line(M,y+1.8,W-M,y+1.8);y+=7};
- const para=(t,o={})=>{const s=o.size||10,ind=o.indent||0;doc.setFont('helvetica',o.bold?'bold':'normal');doc.setFontSize(s);doc.setTextColor(...(o.color||C.ink));const L=doc.splitTextToSize(t,W-2*M-ind);ensure(L.length*lh(s));doc.text(L,M+ind,y+s*0.32);y+=L.length*lh(s)+(o.gap??1.5)};
- const bullet=t=>{const s=10;doc.setFont('helvetica','normal');doc.setFontSize(s);doc.setTextColor(...C.ink);const L=doc.splitTextToSize(t,W-2*M-7);ensure(L.length*lh(s));doc.setFillColor(...C.acc);doc.circle(M+2,y+s*0.32-1,.6,'F');doc.text(L,M+6,y+s*0.32);y+=L.length*lh(s)+1.2};
- const head=(t,sub)=>{ensure(18);para(t,{bold:true,size:10.5,gap:.5});if(sub)para(sub,{color:C.mut,size:9,gap:1.5})};
- section('RESUMEN');
- para('Estudiante de Tecnología en Análisis y Desarrollo de Software, con formación en fundamentos de programación y desarrollo web. Cuento con conocimientos en lógica de programación, estructuras de control (bucles y ciclos), modelado básico de datos y manejo de bases de datos relacionales y no relacionales como MySQL y MongoDB.');
- section('EXPERIENCIA');
- head('Desarrollador Junior FrontEnd en Formación','2026 - Presente');
- ['Desarrollo de páginas web básicas utilizando HTML, CSS, JavaScript y PHP.','Aplicación de lógica de programación para ejercicios y pequeños proyectos prácticos.','Creación y consulta de bases de datos en MySQL y MongoDB.','Participación en trabajos en equipo relacionadas con software.','Apoyo en pruebas y corrección de errores en los proyectos realizados.'].forEach(bullet);
- y+=2;head('Prácticas Formativas','2025');
- ['Elaboración de ejercicios de programación aplicando ciclos, condicionales y estructuras de datos.','Diseño de interfaces sencillas enfocadas en organización y claridad visual.','Desarrollo de pequeños sistemas en consola para gestión de información.','Documentación básica de los proyectos realizados durante la formación.'].forEach(bullet);
- section('EDUCACIÓN');
- head('Servicio Nacional de Aprendizaje (SENA)','Cursando Tecnología en Análisis y Desarrollo de Software');
- head('Cursos complementarios');
- ['Conceptualización del Lenguaje de Programación C++','Variables y Estructuras de Control en la Programación Orientada a Objetos: Java'].forEach(bullet);
- y+=2;head('Institución Educativa Esteban Ochoa','Bachiller Técnico en Operación de Eventos - Diciembre 6 del 2024 - I.E. Esteban Ochoa');
- head('Técnico en Operación de Eventos','Diciembre 6 del 2024 - SENA');
- section('HABILIDADES');
- para('HTML  |  CSS  |  JavaScript  |  React.js  |  Tailwind CSS  |  Python  |  Git y control de versiones  |  Docker - DevOps  |  PHP');
- section('PROYECTOS');
- [['MediTrack','JuanManuelCM3331/NewMediTrack'],['Youth Employment Bridge','JuanManuelCM3331/Youth-Employment-Bridge'],['Gestión de Aprendices','JuanManuelCM3331/New-Gestion-Aprendices'],['PréstamoLab CTMA','Ficha-3223875/Prestamo_Lab_CTMA'],['ReportaCTMA','Ficha-3223875-FormacionCTMA/Laboratorio_Android_FormacionCTMA']].forEach(([n,u])=>{
-  ensure(10);para(n,{bold:true,gap:0});doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...C.acc);doc.textWithLink('github.com/'+u,M,y+3,{url:'https://github.com/'+u});y+=6});
- return doc;
-}
+        <a href="https://github.com/Ficha-3223875/Prestamo_Lab_CTMA" target="_blank" rel="noopener"
+          class="card tilt p-6 rev block">
+          <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
+              <use href="#i-flask" />
+            </svg></div>
+          <h3 class="text-2xl font-bold">PréstamoLab CTMA</h3>
+          <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">App Android nativa para control de préstamos de
+            equipos de laboratorio: catálogo reactivo, validación estricta de 8 reglas de negocio, arquitectura MVVM y
+            UI moderna con Jetpack Compose.</p>
+          <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=android" class="w-3.5 h-3.5 rounded-sm" />Jetpack Compose</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=kotlin" class="w-3.5 h-3.5 rounded-sm" />Kotlin</span>
+            <span
+              class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5">MVVM</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1"><svg
+                class="ic w-3 h-3">
+                <use href="#i-star" />
+              </svg>1</span>
+          </div>
+          <p class="mt-5 text-sm grad font-semibold">Ver repo en GitHub ↗</p>
+        </a>
 
-document.querySelectorAll('.js-pdf').forEach(btn=>btn.addEventListener('click',async()=>{
- const lbl=btn.querySelector('span'),old=lbl.textContent;
- btn.disabled=true;lbl.textContent='Generando PDF…';
- try{
-  const img=document.querySelector('#ph img'),c=document.createElement('canvas');c.width=c.height=360;
-  const x=c.getContext('2d');x.beginPath();x.arc(180,180,180,0,Math.PI*2);x.clip();x.drawImage(img,0,0,360,360);
-  const doc=buildCvPdf(window.jspdf.jsPDF,c.toDataURL('image/png')),name='CV_Juan_M_Cardona.pdf';
-  let dl=null;try{dl=window.claude?await claude.use('downloads'):null}catch(_){}
-  if(dl){await dl.save({filename:name,data:doc.output('blob')})}else{doc.save(name)}
- }catch(e){if(!(e&&e.code==='declined')){lbl.textContent='No se pudo generar';await new Promise(r=>setTimeout(r,2200))}}
- lbl.textContent=old;btn.disabled=false;
-}));
-// tilt
-document.querySelectorAll('.tilt').forEach(el=>{
- el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg) scale(1.03)`});
- el.addEventListener('pointerleave',()=>el.style.transform='')});
-// glow
-addEventListener('pointermove',e=>{const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
-// partículas
-const cv=$('#bg'),cx=cv.getContext('2d');let W,H,P=[],m={x:-999,y:-999};
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(70,W/18|0)},()=>({x:Math.random()*W,y:Math.random()*H,vx:Math.random()-.5,vy:Math.random()-.5}))}
-rs();addEventListener('resize',rs);addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
-(function d(){cx.clearRect(0,0,W,H);const col=getComputedStyle(R).getPropertyValue('--a').trim()||'#a78bfa';cx.fillStyle=cx.strokeStyle=col;
- P.forEach((p,i)=>{p.x+=p.vx*.4;p.y+=p.vy*.4;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-  const dx=p.x-m.x,dy=p.y-m.y,dm=Math.hypot(dx,dy);if(dm<120){p.x+=dx/dm*2;p.y+=dy/dm*2}
-  cx.globalAlpha=.8;cx.beginPath();cx.arc(p.x,p.y,1.6,0,7);cx.fill();
-  for(let j=i+1;j<P.length;j++){const q=P[j],l=Math.hypot(p.x-q.x,p.y-q.y);if(l<110){cx.globalAlpha=.18*(1-l/110);cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}});
- requestAnimationFrame(d)})();
-// terminal
-const C={help:'comandos: about, skills, proyectos, contacto, hobby, clear',about:'Juan M. Cardona · Estudiante ADSO (SENA) · Itagüí, Antioquia',skills:'HTML · CSS · JS · React · Tailwind · PHP · Python · Git · Docker',proyectos:'MediTrack · Youth-Employment-Bridge · Gestión de Aprendices · PréstamoLab CTMA · ReportaCTMA',contacto:'juanma3331@gmail.com · github.com/JuanManuelCM3331',hobby:'Videojuegos y automatizar todo lo automatizable'};
-$('#ci').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=e.target.value.trim().toLowerCase();e.target.value='';
- $('#out').textContent=v==='clear'?'':'> '+v+'\n'+(C[v]||'comando no encontrado, escribe help')});
-</script>
-</body></html>
+        <a href="https://github.com/Ficha-3223875-FormacionCTMA/Laboratorio_Android_FormacionCTMA" target="_blank"
+          rel="noopener" class="card tilt p-6 rev block">
+          <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
+              <use href="#i-phone" />
+            </svg></div>
+          <h3 class="text-2xl font-bold">ReportaCTMA</h3>
+          <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">Aplicación Android con arquitectura Offline-First:
+            persistencia local con Room DB, sincronización en segundo plano con API REST y suite de pruebas unitarias.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=kotlin" class="w-3.5 h-3.5 rounded-sm" />Kotlin</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=sqlite" class="w-3.5 h-3.5 rounded-sm" />Room (SQLite)</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                src="https://skillicons.dev/icons?i=jest" class="w-3.5 h-3.5 rounded-sm" />Tests Unitarios</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1"><svg
+                class="ic w-3 h-3">
+                <use href="#i-star" />
+              </svg>1</span>
+          </div>
+          <p class="mt-5 text-sm grad font-semibold">Ver repo en GitHub ↗</p>
+        </a>
+
+      </div>
+    </section>
+
+    <section id="stack" class="max-w-6xl mx-auto py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 rev">
+        <div>
+          <p class="mono text-sm text-[var(--a)] mb-2 flex items-center gap-2"><svg class="ic w-4 h-4">
+              <use href="#i-code" />
+            </svg>STACK TECNOLÓGICO & HERRAMIENTAS</p>
+          <h2 class="text-4xl sm:text-5xl font-bold">Mi <span class="grad">stack</span> tecnológico</h2>
+        </div>
+        <p class="text-[var(--mut)] max-w-md text-sm">Tecnologías frontend, backend, desarrollo móvil Android, bases de
+          datos y DevOps que domino y aplico activamente.</p>
+      </div>
+
+      <!-- Master banner con Skill Icons (estilo README.md) -->
+      <div class="card p-6 rev text-center mb-8 border border-[var(--bd)]">
+        <p class="mono text-xs uppercase tracking-wider text-[var(--a)] mb-2 font-semibold">Ecosistema Full Stack &
+          Mobile en Producción</p>
+        <p class="text-[var(--mut)] text-sm mb-4">Frontend · Backend · Android Nativo · Bases de Datos · DevOps &
+          Testing</p>
+        <p align="center" class="my-3">
+          <img
+            src="https://skillicons.dev/icons?i=html,css,js,react,angular,tailwind,py,fastapi,django,flask,laravel,php,nodejs,java,kotlin,android,mysql,mssql,mongodb,docker,git,github,jest&perline=12"
+            alt="Stack Completo de Juan M. Cardona"
+            class="hover:scale-105 transition-transform duration-300 drop-shadow-md max-w-full" />
+        </p>
+      </div>
+
+      <!-- Tarjetas estructuradas por Dominio con Iconos -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+
+        <!-- Frontend & UI -->
+        <div class="card p-6 rev flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-lg flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>Frontend & UI
+              </h3>
+              <span class="mono text-xs text-[var(--mut)] px-2 py-0.5 rounded border border-[var(--bd)]">Web</span>
+            </div>
+            <div class="mb-4">
+              <img src="https://skillicons.dev/icons?i=html,css,js,react,angular,tailwind" alt="Frontend Icons"
+                class="h-9" />
+            </div>
+            <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Diseño y desarrollo de interfaces reactivas,
+              componentes modulares, diseño responsivo y optimización web.</p>
+            <div class="flex flex-wrap gap-2 mono text-xs">
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=react" class="w-4 h-4 rounded" />React.js</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=angular" class="w-4 h-4 rounded" />Angular</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=tailwind" class="w-4 h-4 rounded" />Tailwind CSS</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=js" class="w-4 h-4 rounded" />JavaScript (ES6+)</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=html" class="w-4 h-4 rounded" />HTML5</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=css" class="w-4 h-4 rounded" />CSS3</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend & APIs -->
+        <div class="card p-6 rev flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-lg flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>Backend & APIs
+              </h3>
+              <span class="mono text-xs text-[var(--mut)] px-2 py-0.5 rounded border border-[var(--bd)]">Server</span>
+            </div>
+            <div class="mb-4">
+              <img src="https://skillicons.dev/icons?i=nodejs,py,fastapi,django,flask,laravel,php,java"
+                alt="Backend Icons" class="h-9" />
+            </div>
+            <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Construcción de APIs RESTful seguras,
+              microservicios, lógica de negocio robusta, autenticación y middlewares.</p>
+            <div class="flex flex-wrap gap-2 mono text-xs">
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=nodejs" class="w-4 h-4 rounded" />Node.js</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=py" class="w-4 h-4 rounded" />Python</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=fastapi" class="w-4 h-4 rounded" />FastAPI</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=django" class="w-4 h-4 rounded" />Django</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=flask" class="w-4 h-4 rounded" />Flask</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=laravel" class="w-4 h-4 rounded" />Laravel</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=php" class="w-4 h-4 rounded" />PHP</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=java" class="w-4 h-4 rounded" />Java</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=kotlin" class="w-4 h-4 rounded" />Kotlin</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Android & Móvil -->
+        <div class="card p-6 rev flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-lg flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>Android & Móvil
+              </h3>
+              <span class="mono text-xs text-[var(--mut)] px-2 py-0.5 rounded border border-[var(--bd)]">Mobile</span>
+            </div>
+            <div class="mb-4">
+              <img src="https://skillicons.dev/icons?i=android,kotlin,sqlite" alt="Android Icons" class="h-9" />
+            </div>
+            <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Desarrollo móvil nativo con UI declarativa en
+              Jetpack Compose, persistencia Room y arquitectura MVVM Offline-First.</p>
+            <div class="flex flex-wrap gap-2 mono text-xs">
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=android" class="w-4 h-4 rounded" />Jetpack Compose</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=kotlin" class="w-4 h-4 rounded" />Kotlin Coroutines</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=sqlite" class="w-4 h-4 rounded" />Room (Persistencia)</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition">Patrón
+                MVVM</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition">Offline-First
+                & Retrofit</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bases de Datos -->
+        <div class="card p-6 rev flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-lg flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Bases de Datos
+              </h3>
+              <span class="mono text-xs text-[var(--mut)] px-2 py-0.5 rounded border border-[var(--bd)]">Data</span>
+            </div>
+            <div class="mb-4">
+              <img src="https://skillicons.dev/icons?i=mysql,mssql,mongodb,sqlite" alt="Database Icons" class="h-9" />
+            </div>
+            <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Modelado relacional y NoSQL, consultas complejas,
+              integridad referencial y persistencia local para dispositivos móviles.</p>
+            <div class="flex flex-wrap gap-2 mono text-xs">
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=mysql" class="w-4 h-4 rounded" />MySQL</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=mssql" class="w-4 h-4 rounded" />SQL Server</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=mongodb" class="w-4 h-4 rounded" />MongoDB</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=sqlite" class="w-4 h-4 rounded" />Room (SQLite Android)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DevOps, Testing & Calidad -->
+        <div class="card p-6 rev flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-lg flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>DevOps, Pruebas & Calidad de Software
+              </h3>
+              <span
+                class="mono text-xs text-[var(--mut)] px-2 py-0.5 rounded border border-[var(--bd)]">Reliability</span>
+            </div>
+            <div class="mb-4">
+              <img src="https://skillicons.dev/icons?i=docker,git,github,jest,postman,vscode" alt="DevOps Icons"
+                class="h-9" />
+            </div>
+            <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Estandarización en contenedores Docker, pruebas
+              unitarias para web y Android, documentación técnica profesional y flujos de trabajo con Git/GitHub.</p>
+            <div class="flex flex-wrap gap-2 mono text-xs">
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=docker" class="w-4 h-4 rounded" />Docker (Contenerización)</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=git" class="w-4 h-4 rounded" />Git & GitFlow</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=github" class="w-4 h-4 rounded" />GitHub</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=jest" class="w-4 h-4 rounded" />Tests Unitarios (Android &
+                Web)</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=postman" class="w-4 h-4 rounded" />Documentación Técnica
+                (OpenAPI/Swagger)</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
+                  src="https://skillicons.dev/icons?i=vscode" class="w-4 h-4 rounded" />VS Code & Android Studio</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tarjeta de GitHub Stats en Vivo -->
+      <div class="card p-6 rev mb-8">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <div>
+            <h3 class="font-bold text-xl">Lenguajes y actividad en GitHub</h3>
+            <p class="text-xs text-[var(--mut)]">Métricas en tiempo real consultadas directamente a la API de GitHub</p>
+          </div>
+          <span id="ghs"
+            class="mono text-xs px-2.5 py-1 rounded-full border border-[var(--bd)] text-[var(--mut)]">cargando…</span>
+        </div>
+        <p class="text-center my-4"><img id="ghimg" alt="Lenguajes más usados en GitHub"
+            class="mx-auto rounded-xl max-w-full" style="display:none"
+            src="https://github-readme-stats-one.vercel.app/api/top-langs/?username=JuanManuelCM3331&layout=compact&theme=tokyonight"
+            onload="window.__img=1;this.style.display='block';document.getElementById('gh').hidden=true;var s=document.getElementById('ghs');s.textContent='● tarjeta real de tu README';s.style.color='#22c55e'"
+            onerror="this.remove()"></p>
+        <div id="gh" class="space-y-3"></div>
+      </div>
+
+      <!-- Marquee infinito con iconos -->
+      <div class="overflow-hidden mt-6 rev"
+        style="mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)">
+        <div class="mq mono text-sm font-semibold" id="mq"></div>
+      </div>
+    </section>
+
+    <section id="ruta" class="max-w-6xl mx-auto py-16">
+      <h2 class="text-4xl sm:text-5xl font-bold rev">Mi <span class="grad">ruta</span></h2>
+      <div class="grid md:grid-cols-2 gap-12 mt-10">
+        <div>
+          <p class="mono text-sm text-[var(--a)] mb-6 rev">EXPERIENCIA & TRAYECTORIA</p>
+          <ul class="tl ml-3 pl-8 space-y-10">
+            <li class="rev">
+              <p class="mono text-sm text-[var(--a)]">2026 – Presente</p>
+              <h3 class="text-xl font-bold">Desarrollador Full Stack & Móvil</h3>
+              <p class="mono text-xs text-[var(--mut)] mb-2">Desarrollo Web, Móvil y DevOps</p>
+              <ul class="mt-2 space-y-1.5 text-[var(--mut)] list-disc pl-5 text-sm">
+                <li>Desarrollo de aplicaciones web y móviles end-to-end con React, Angular, Tailwind CSS, Node.js,
+                  Python (FastAPI/Django/Flask) y PHP (Laravel).</li>
+                <li>Construcción de aplicaciones nativas en Android con Jetpack Compose y Kotlin, aplicando persistencia
+                  local con Room DB y arquitectura Offline-First con MVVM.</li>
+                <li>Diseño, modelado y consultas avanzadas en bases de datos relacionales (MySQL, SQL Server) y no
+                  relacionales (MongoDB).</li>
+                <li>Contenerización de aplicaciones con Docker para estandarizar entornos de desarrollo y despliegues
+                  reproducibles.</li>
+                <li>Implementación de pruebas unitarias automatizadas para componentes web y módulos Android,
+                  garantizando estabilidad y calidad de código.</li>
+                <li>Redacción de documentación técnica profesional (especificaciones OpenAPI/Swagger, diagramas de
+                  arquitectura y guías de despliegue).</li>
+                <li>Flujos de trabajo colaborativos con Git y GitHub aplicando buenas prácticas (ramas, pull requests y
+                  code reviews).</li>
+              </ul>
+            </li>
+            <li class="rev">
+              <p class="mono text-sm text-[var(--a)]">2025</p>
+              <h3 class="text-xl font-bold">Proyectos de Software & Formación Técnica</h3>
+              <p class="mono text-xs text-[var(--mut)] mb-2">Sistemas de Información y Desarrollo de Software</p>
+              <ul class="mt-2 space-y-1.5 text-[var(--mut)] list-disc pl-5 text-sm">
+                <li>Construcción de soluciones de software aplicando lógica algorítmica sólida, estructuras de datos
+                  avanzadas y patrones de diseño (MVC, MVVM).</li>
+                <li>Diseño de interfaces intuitivas y responsivas centradas en la experiencia de usuario (UI/UX) y
+                  accesibilidad.</li>
+                <li>Integración de persistencia de datos local y remota mediante APIs RESTful y bases de datos SQL y
+                  NoSQL.</li>
+                <li>Documentación técnica y control de versiones sistemático para el ciclo de vida del software.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="mono text-sm text-[var(--a)] mb-6 rev">EDUCACIÓN & CERTIFICACIONES</p>
+          <ul class="tl ml-3 pl-8 space-y-10">
+            <li class="rev">
+              <p class="mono text-sm text-[var(--a)]">Cursando</p>
+              <h3 class="text-xl font-bold">Servicio Nacional de Aprendizaje (SENA)</h3>
+              <p class="text-[var(--fg)] font-medium text-sm">Tecnología en Análisis y Desarrollo de Software (ADSO)</p>
+              <p class="text-[var(--mut)] mt-1 text-xs">Formación integral en desarrollo full stack, bases de datos
+                relacionales y NoSQL, patrones de arquitectura, pruebas de software y metodologías ágiles.</p>
+            </li>
+            <li class="rev">
+              <p class="mono text-sm text-[var(--a)]">Cursos complementarios</p>
+              <ul class="mt-2 space-y-1.5 text-[var(--mut)] list-disc pl-5 text-sm">
+                <li><strong class="text-[var(--fg)]">Variables y Estructuras de Control en POO: Java</strong> (SENA)
+                </li>
+                <li><strong class="text-[var(--fg)]">Conceptualización del Lenguaje de Programación C++</strong> (SENA)
+                </li>
+              </ul>
+            </li>
+            <li class="rev">
+              <p class="mono text-sm text-[var(--a)]">Diciembre 6 del 2024</p>
+              <h3 class="text-xl font-bold">Bachiller Técnico en Operación de Eventos</h3>
+              <p class="text-[var(--mut)] mt-1 text-sm">Institución Educativa Esteban Ochoa · I.E. Esteban Ochoa</p>
+            </li>
+            <li class="rev">
+              <p class="mono text-sm text-[var(--a)]">Diciembre 6 del 2024</p>
+              <h3 class="text-xl font-bold">Técnico en Operación de Eventos</h3>
+              <p class="text-[var(--mut)] mt-1 text-sm">Servicio Nacional de Aprendizaje (SENA)</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="max-w-4xl mx-auto py-24 text-center rev">
+      <h2 class="text-4xl sm:text-6xl font-bold">¿Construimos algo <span class="grad">juntos</span>?</h2>
+      <p class="text-[var(--mut)] mt-4">Disponible para oportunidades profesionales, proyectos y prácticas como
+        Desarrollador Full Stack & Móvil.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="mailto:juanma3331@gmail.com" class="px-6 py-3 rounded-full font-semibold text-white"
+          style="background:linear-gradient(90deg,var(--a),var(--b))"><svg class="ic w-4 h-4 inline -mt-0.5 mr-1.5">
+            <use href="#i-mail" />
+          </svg>juanma3331@gmail.com</a>
+        <a href="https://github.com/JuanManuelCM3331" target="_blank" rel="noopener"
+          class="card px-6 py-3 font-semibold !rounded-full">GitHub</a>
+        <a href="https://www.linkedin.com/in/juan-manuel-cardona-molina-b0958a311/" target="_blank" rel="noopener"
+          class="card px-6 py-3 font-semibold !rounded-full">LinkedIn</a>
+        <button type="button"
+          class="js-pdf card px-6 py-3 font-semibold !rounded-full inline-flex items-center gap-2"><svg
+            class="ic w-4 h-4">
+            <use href="#i-dl" />
+          </svg><span>Descargar CV (PDF)</span></button>
+      </div>
+      <p class="mono text-xs text-[var(--mut)] mt-4"><svg class="ic w-3.5 h-3.5 inline -mt-0.5 mr-1">
+          <use href="#i-pin" />
+        </svg>Cra 71 #37-350, Itagüí, Antioquia</p>
+    </section>
+  </main>
+  <footer class="text-center py-8 mono text-xs text-[var(--mut)]">© 2026 Juan M. Cardona · hecho con Tailwind +
+    JavaScript</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    const $ = s => document.querySelector(s);
+    // tema
+    const R = document.documentElement;
+    $('#th').onclick = () => { const d = getComputedStyle(R).getPropertyValue('--bg').trim() === '#0b0b10'; R.dataset.theme = d ? 'light' : 'dark' };
+    // typing
+    const roles = [
+      'Desarrollador Full Stack',
+      'Mobile Developer (Android & Compose)',
+      'Backend & APIs (Python, Node, PHP)',
+      'Frontend con React & Angular',
+      'Docker · Clean Code · Testing'
+    ];
+    let ri = 0, ci = 0, del = false;
+    (function ty() {
+      const t = roles[ri]; $('#typed').textContent = t.slice(0, ci);
+      if (!del && ci === t.length) { del = true; return setTimeout(ty, 1400) }
+      if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length }
+      ci += del ? -1 : 1; setTimeout(ty, del ? 40 : 85)
+    })();
+
+    // Marquee de tecnologías con iconos oficiales
+    const techList = [
+      { name: 'React', icon: 'react' },
+      { name: 'Angular', icon: 'angular' },
+      { name: 'Tailwind CSS', icon: 'tailwind' },
+      { name: 'JavaScript', icon: 'js' },
+      { name: 'HTML5', icon: 'html' },
+      { name: 'CSS3', icon: 'css' },
+      { name: 'Node.js', icon: 'nodejs' },
+      { name: 'Python', icon: 'py' },
+      { name: 'FastAPI', icon: 'fastapi' },
+      { name: 'Django', icon: 'django' },
+      { name: 'Flask', icon: 'flask' },
+      { name: 'Laravel', icon: 'laravel' },
+      { name: 'PHP', icon: 'php' },
+      { name: 'Java', icon: 'java' },
+      { name: 'Kotlin', icon: 'kotlin' },
+      { name: 'Jetpack Compose', icon: 'android' },
+      { name: 'Room DB', icon: 'sqlite' },
+      { name: 'MySQL', icon: 'mysql' },
+      { name: 'SQL Server', icon: 'mssql' },
+      { name: 'MongoDB', icon: 'mongodb' },
+      { name: 'Docker', icon: 'docker' },
+      { name: 'Git & GitHub', icon: 'git' },
+      { name: 'Tests Unitarios', icon: 'jest' }
+    ];
+    const mq = techList.map(t => `<span class="card px-4 py-2.5 inline-flex items-center gap-2 whitespace-nowrap"><img src="https://skillicons.dev/icons?i=${t.icon}" class="w-5 h-5 rounded" alt="${t.name}"><span>${t.name}</span></span>`).join('');
+    const mqEl = $('#mq');
+    if (mqEl) mqEl.innerHTML = mq + mq;
+
+    // reveal + contadores + barras
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.querySelectorAll('[data-w]').forEach(b => b.style.width = b.dataset.w + '%'); io.unobserve(e.target) } }), { threshold: .15 });
+    document.querySelectorAll('.rev').forEach((e, i) => { e.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(e) });
+    document.querySelectorAll('[data-n]').forEach(el => { const n = +el.dataset.n; let c = 0; const s = setInterval(() => { c++; el.textContent = c; if (c >= n) clearInterval(s) }, 900 / n) });
+
+    // estadísticas reales de GitHub (en vivo)
+    (async () => {
+      const box = $('#gh'), st = $('#ghs');
+      const col = { PHP: '#8892bf', HTML: '#e34c26', CSS: '#7c5cff', JavaScript: '#f1e05a', Kotlin: '#A97BFF', Java: '#b07219', Python: '#3572A5', Blade: '#f7523f', TypeScript: '#3178c6', 'C++': '#f34b7d', Shell: '#89e051' };
+      try {
+        const ctl = new AbortController(); setTimeout(() => ctl.abort(), 8000);
+        const rs = await (await fetch('https://api.github.com/users/JuanManuelCM3331/repos?per_page=100', { signal: ctl.signal })).json();
+        if (!Array.isArray(rs)) throw 0;
+        const urls = rs.filter(r => !r.fork).map(r => r.languages_url).concat(['Ficha-3223875/Prestamo_Lab_CTMA', 'Ficha-3223875-FormacionCTMA/Laboratorio_Android_FormacionCTMA'].map(x => `https://api.github.com/repos/${x}/languages`));
+        const out = await Promise.allSettled(urls.map(u => fetch(u).then(r => r.json())));
+        const t = {}; out.forEach(o => { if (o.status === 'fulfilled') for (const k in o.value) if (typeof o.value[k] === 'number') t[k] = (t[k] || 0) + o.value[k] });
+        const sum = Object.values(t).reduce((a, b) => a + b, 0); if (!sum) throw 0;
+        const top = Object.entries(t).sort((a, b) => b[1] - a[1]).slice(0, 8);
+        box.innerHTML = top.map(([k, v]) => { const p = (v * 100 / sum).toFixed(1); return `<div><div class="flex justify-between mono text-sm mb-1"><span>${k}</span><span class="text-[var(--mut)]">${p}%</span></div><div class="h-2 rounded-full" style="background:var(--bd)"><i class="block h-full rounded-full" style="width:${p}%;background:${col[k] || 'var(--a)'}"></i></div></div>` }).join('');
+        if (!window.__img) { st.textContent = '● datos reales en vivo'; st.style.color = '#22c55e' }
+      } catch (e) {
+        box.innerHTML = '<p class="text-sm text-[var(--mut)]">Aquí se calculan los porcentajes reales con la API de GitHub. Esta vista previa no puede conectarse a GitHub; al alojar la página (GitHub Pages, Netlify, Vercel) se activa sola.</p><div class="flex flex-wrap gap-2 mono text-sm">' + ['PHP', 'HTML', 'Kotlin', 'JavaScript', 'Python'].map(k => `<span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">${k}</span>`).join('') + '</div>';
+        if (!window.__img) st.textContent = 'sin conexión a GitHub';
+      }
+    })();
+
+    function buildCvPdf(jsPDF, photo) {
+      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+      const W = 210, H = 297, M = 16; let y = 0;
+      const C = { ink: [26, 26, 34], mut: [85, 85, 100], acc: [109, 40, 217] };
+      const lh = s => s * 0.42;
+      const ensure = h => { if (y + h > H - 14) { doc.addPage(); y = M } };
+      // cabecera
+      doc.setFillColor(24, 22, 36); doc.rect(0, 0, W, 56, 'F');
+      doc.setFillColor(167, 139, 250); doc.circle(W - M - 17, 28, 17.4, 'F');
+      if (photo) doc.addImage(photo, 'PNG', W - M - 34, 11, 34, 34 * 1);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(23); doc.setTextColor(255, 255, 255); doc.text('Juan M. Cardona', M, 19);
+      doc.setFontSize(10.5); doc.setTextColor(167, 139, 250); doc.text('DESARROLLADOR FULL STACK & MOBILE (ANDROID)', M, 26);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(225, 225, 235);
+      doc.text('Ubicacion: Cra 71 #37-350, Itagui, Antioquia  |  Correo: juanma3331@gmail.com', M, 34);
+      doc.text('GitHub: https://github.com/JuanManuelCM3331', M, 40);
+      doc.text('LinkedIn: https://www.linkedin.com/in/juan-manuel-cardona-molina-b0958a311/', M, 46);
+      doc.text('Disponibilidad: Prácticas y Oportunidades Laborales', M, 52);
+      y = 65;
+      const section = t => { ensure(25); y += 5; doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(...C.acc); doc.text(t, M, y); doc.setDrawColor(...C.acc); doc.setLineWidth(.4); doc.line(M, y + 1.8, W - M, y + 1.8); y += 6.5 };
+      const para = (t, o = {}) => { const s = o.size || 9.5, ind = o.indent || 0; doc.setFont('helvetica', o.bold ? 'bold' : 'normal'); doc.setFontSize(s); doc.setTextColor(...(o.color || C.ink)); const L = doc.splitTextToSize(t, W - 2 * M - ind); ensure(L.length * lh(s)); doc.text(L, M + ind, y + s * 0.32); y += L.length * lh(s) + (o.gap ?? 1.2) };
+      const bullet = t => { const s = 8.8; doc.setFont('helvetica', 'normal'); doc.setFontSize(s); doc.setTextColor(...C.ink); const L = doc.splitTextToSize(t, W - 2 * M - 6); ensure(L.length * lh(s) + 1); doc.setFillColor(...C.acc); doc.circle(M + 2, y + s * 0.32 - 1, 0.9, 'F'); doc.text(L, M + 6, y + s * 0.32); y += L.length * lh(s) + 1.5 };
+      const head = (t, sub) => { ensure(16); para(t, { bold: true, size: 9.8, gap: .4 }); if (sub) para(sub, { color: C.mut, size: 8.5, gap: 1.2 }) };
+
+      section('PERFIL PROFESIONAL');
+      para('Desarrollador Full Stack y Movil enfocado en el diseno y construccion de soluciones de software modulares, escalables y orientadas a la experiencia de usuario. Amplia experiencia en frontend moderno (React, Angular, Tailwind CSS, JavaScript ES6+), backend robusto y APIs RESTful (Python con FastAPI/Django/Flask, Node.js, PHP con Laravel y Java) y desarrollo movil nativo para Android utilizando Kotlin y Jetpack Compose con arquitectura MVVM y persistencia local con Room DB (Offline-First). Dominio de bases de datos relacionales y NoSQL (MySQL, SQL Server, MongoDB), empaquetado y estandarizacion con Docker, desarrollo de pruebas unitarias automatizadas (web y Android), control de versiones con Git/GitHub y documentacion tecnica exhaustiva.');
+
+      section('HABILIDADES TECNICAS');
+      para('Frontend: React.js, Angular, Tailwind CSS, JavaScript (ES6+), HTML5, CSS3');
+      para('Backend: Python (FastAPI, Django, Flask), Node.js, PHP (Laravel), Java, Kotlin');
+      para('Movil: Android SDK Nativo, Jetpack Compose, Persistencia Room (SQLite), MVVM, Offline-First');
+      para('Bases de Datos: MySQL, Microsoft SQL Server, MongoDB, Room DB (SQLite)');
+      para('DevOps, QA y Herramientas: Docker (Contenedores), Git, GitHub, Pruebas Unitarias (Web y Android), Documentacion Tecnica (OpenAPI/Swagger), VS Code');
+
+      section('EXPERIENCIA Y TRAYECTORIA');
+      head('Desarrollador Full Stack & Movil', '2026 - Presente');
+      [
+        'Desarrollo end-to-end de aplicaciones web dinamicas y modulares con React, Angular y Tailwind CSS integradas a servicios backend.',
+        'Diseno y construccion de APIs RESTful seguras y microservicios con Python (FastAPI, Django, Flask), Node.js y PHP (Laravel).',
+        'Creacion de aplicaciones moviles nativas para Android con Jetpack Compose y Kotlin, aplicando persistencia local con Room DB bajo arquitectura Offline-First y MVVM.',
+        'Diseno de esquemas, consultas optimizadas e integridad de datos en MySQL, Microsoft SQL Server y MongoDB.',
+        'Contenerizacion de aplicaciones mediante Docker para estandarizar ambientes de desarrollo, pruebas y despliegue continuo.',
+        'Implementacion de pruebas unitarias automatizadas para componentes web y modulos Android, reduciendo incidencias en produccion.',
+        'Elaboracion de documentacion tecnica estructurada (especificaciones OpenAPI, diagramas de arquitectura) y control de versiones con Git/GitHub.'
+      ].forEach(bullet);
+
+      y += 2; head('Proyectos de Software & Formacion Tecnica', '2025');
+      [
+        'Construccion de modulos de software aplicando algoritmos eficientes, estructuras de datos y patrones arquitectonicos (MVC, MVVM).',
+        'Diseno de interfaces accesibles, limpias y responsivas enfocadas en la usabilidad y experiencia de usuario (UI/UX).',
+        'Adopcion de flujos colaborativos de trabajo en equipo con Git/GitHub (ramas, pull requests y revision de codigo).'
+      ].forEach(bullet);
+
+      section('EDUCACION Y CERTIFICACIONES');
+      head('Servicio Nacional de Aprendizaje (SENA)', 'Cursando Tecnologia en Analisis y Desarrollo de Software (ADSO)');
+      head('Cursos complementarios');
+      [
+        'Variables y Estructuras de Control en la Programacion Orientada a Objetos: Java (SENA)',
+        'Conceptualizacion del Lenguaje de Programacion C++ (SENA)'
+      ].forEach(bullet);
+      y += 1.5; head('Institucion Educativa Esteban Ochoa', 'Bachiller Tecnico en Operacion de Eventos - Diciembre 2024');
+      head('Servicio Nacional de Aprendizaje (SENA)', 'Tecnico en Operacion de Eventos - Diciembre 2024');
+
+      section('PROYECTOS DESTACADOS');
+      [
+        ['MediTrack (React, Tailwind CSS, JS)', 'JuanManuelCM3331/NewMediTrack'],
+        ['Youth Employment Bridge (PHP, Laravel, MySQL)', 'JuanManuelCM3331/Youth-Employment-Bridge'],
+        ['Gestion de Aprendices (Docker, PHP, MySQL, DevOps)', 'JuanManuelCM3331/New-Gestion-Aprendices'],
+        ['PrestamoLab CTMA (Android, Kotlin, Jetpack Compose, MVVM)', 'Ficha-3223875/Prestamo_Lab_CTMA'],
+        ['ReportaCTMA (Android Offline-First, Room DB, Retrofit, Tests)', 'Ficha-3223875-FormacionCTMA/Laboratorio_Android_FormacionCTMA']
+      ].forEach(([n, u]) => {
+        ensure(10); para(n, { bold: true, gap: 0 }); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...C.acc); doc.textWithLink('github.com/' + u, M, y + 3, { url: 'https://github.com/' + u }); y += 5.5
+      });
+      return doc;
+    }
+
+    document.querySelectorAll('.js-pdf').forEach(btn => btn.addEventListener('click', async () => {
+      const lbl = btn.querySelector('span'), old = lbl.textContent;
+      btn.disabled = true; lbl.textContent = 'Generando PDF…';
+      try {
+        const img = document.querySelector('#ph img'), c = document.createElement('canvas'); c.width = c.height = 360;
+        const x = c.getContext('2d'); x.beginPath(); x.arc(180, 180, 180, 0, Math.PI * 2); x.clip(); x.drawImage(img, 0, 0, 360, 360);
+        const doc = buildCvPdf(window.jspdf.jsPDF, c.toDataURL('image/png')), name = 'CV_Juan_M_Cardona.pdf';
+        let dl = null; try { dl = window.claude ? await claude.use('downloads') : null } catch (_) { }
+        if (dl) { await dl.save({ filename: name, data: doc.output('blob') }) } else { doc.save(name) }
+      } catch (e) { if (!(e && e.code === 'declined')) { lbl.textContent = 'No se pudo generar'; await new Promise(r => setTimeout(r, 2200)) } }
+      lbl.textContent = old; btn.disabled = false;
+    }));
+
+    // tilt
+    document.querySelectorAll('.tilt').forEach(el => {
+      el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg) scale(1.03)` });
+      el.addEventListener('pointerleave', () => el.style.transform = '')
+    });
+
+    // glow
+    addEventListener('pointermove', e => { const g = $('#glow'); g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px' });
+
+    // partículas
+    const cv = $('#bg'), cx = cv.getContext('2d'); let W, H, P = [], m = { x: -999, y: -999 };
+    function rs() { W = cv.width = innerWidth; H = cv.height = innerHeight; P = Array.from({ length: Math.min(70, W / 18 | 0) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: Math.random() - .5, vy: Math.random() - .5 })) }
+    rs(); addEventListener('resize', rs); addEventListener('pointermove', e => { m.x = e.clientX; m.y = e.clientY });
+    (function d() {
+      cx.clearRect(0, 0, W, H); const col = getComputedStyle(R).getPropertyValue('--a').trim() || '#a78bfa'; cx.fillStyle = cx.strokeStyle = col;
+      P.forEach((p, i) => {
+        p.x += p.vx * .4; p.y += p.vy * .4; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+        const dx = p.x - m.x, dy = p.y - m.y, dm = Math.hypot(dx, dy); if (dm < 120) { p.x += dx / dm * 2; p.y += dy / dm * 2 }
+        cx.globalAlpha = .8; cx.beginPath(); cx.arc(p.x, p.y, 1.6, 0, 7); cx.fill();
+        for (let j = i + 1; j < P.length; j++) { const q = P[j], l = Math.hypot(p.x - q.x, p.y - q.y); if (l < 110) { cx.globalAlpha = .18 * (1 - l / 110); cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(q.x, q.y); cx.stroke() } }
+      });
+      requestAnimationFrame(d)
+    })();
+
+    // terminal interactiva
+    const C = {
+      help: 'comandos disponibles: about, skills, stack, proyectos, devops, contacto, clear',
+      about: 'Juan M. Cardona · Desarrollador Full Stack & Mobile (Android) · Itagüí, Antioquia\nEnfocado en soluciones de software de alto impacto, rendimiento y clean code.',
+      skills: 'FRONTEND: React, Angular, Tailwind CSS, JavaScript ES6+, HTML5, CSS3\nBACKEND: Python (FastAPI, Django, Flask), Node.js, PHP (Laravel), Java, Kotlin\nMÓVIL: Android SDK, Jetpack Compose, Kotlin, Room DB (Offline-First)\nBASES DE DATOS: MySQL, SQL Server, MongoDB, Room (SQLite)\nDEVOPS & QA: Docker (Contenedores), Git/GitHub, Tests Unitarios, Documentación Técnica',
+      stack: 'Ecosistema: React · Angular · Tailwind · Node.js · Python · FastAPI · Django · Flask · Laravel · Java · Kotlin · Jetpack Compose · Room · MySQL · SQL Server · MongoDB · Docker · Git · Jest/Tests',
+      proyectos: '1. MediTrack (React, Tailwind, Web)\n2. Youth Employment Bridge (PHP, Laravel, MySQL)\n3. Gestión de Aprendices (Docker, PHP, DevOps)\n4. PréstamoLab CTMA (Android, Kotlin, Jetpack Compose)\n5. ReportaCTMA (Android, Room, Tests Unitarios, Retrofit)',
+      devops: 'Docker: Contenerización de microservicios y apps\nGit/GitHub: GitFlow, PRs y revisiones de código\nQA: Pruebas unitarias en Android y Web\nDocs: Documentación técnica y OpenAPI/Swagger',
+      contacto: 'Email: juanma3331@gmail.com | GitHub: github.com/JuanManuelCM3331 | LinkedIn: Juan Manuel Cardona Molina',
+      hobby: 'Explorar nuevas tecnologías, videojuegos de estrategia y automatizar todo lo posible'
+    };
+
+    $('#ci').addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return; const v = e.target.value.trim().toLowerCase(); e.target.value = '';
+      $('#out').textContent = v === 'clear' ? '' : '> ' + v + '\n' + (C[v] || 'comando no encontrado, escribe help')
+    });
+  </script>
+</body>
+
+</html>
