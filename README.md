@@ -18,7 +18,7 @@
 **Desarrollador Full Stack y Móvil** con sólida formación en ingeniería de software, arquitectura de sistemas y clean code. Especializado en el ciclo de vida completo de aplicaciones:
 
 - **Frontend Moderno:** Interfaces reactivas, modulares y accesibles con **React, Angular, Tailwind CSS** y JavaScript (ES6+).
-- **Backend Robusto & APIs REST:** Servicios escalables y microservicios con **Python (FastAPI, Django, Flask), Node.js, PHP (Laravel) y Java**.
+- **Backend Robusto & APIs REST:** Servicios escalables y microservicios con **Python (FastAPI, Django), Node.js, PHP (Laravel) y Java**.
 - **Desarrollo Móvil Nativo:** Aplicaciones Android de alto rendimiento con **Jetpack Compose, Kotlin**, arquitectura **MVVM** y persistencia local offline-first con **Room DB**.
 - **Bases de Datos:** Modelado, consultas optimizadas e integridad de datos en **MySQL, Microsoft SQL Server, MongoDB** y Room (SQLite).
 - **DevOps, Testing & Calidad:** Contenerización con **Docker**, diseño y ejecución de **pruebas unitarias** (Android y Web), elaboración de **documentación técnica** profesional (OpenAPI/Swagger) y control de versiones con **Git & GitHub**.
@@ -28,7 +28,7 @@
 ## 🛠️ Stack Tecnológico
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,react,angular,tailwind,nodejs,py,fastapi,django,flask,laravel,php,java,kotlin,androidstudio,mysql,mongodb,sqlite,docker,git,github,jest&perline=12" alt="Stack Tecnológico Completo" />
+  <img src="https://skillicons.dev/icons?i=html,css,js,react,angular,tailwind,nodejs,py,fastapi,django,laravel,php,java,kotlin,androidstudio,mysql,mongodb,sqlite,docker,git,github,jest&perline=12" alt="Stack Tecnológico Completo" />
 </p>
 
 ### 🎨 Frontend & UI
@@ -46,7 +46,7 @@
 | **Node.js** | <img src="https://skillicons.dev/icons?i=nodejs" width="28" /> | Entorno de ejecución asíncrono, creación de APIs REST y middlewares eficientes. |
 | **Python** | <img src="https://skillicons.dev/icons?i=py" width="28" /> | Lógica backend, scripting, procesamiento de datos y arquitecturas escalables. |
 | **FastAPI** | <img src="https://skillicons.dev/icons?i=fastapi" width="28" /> | APIs asíncronas de alto rendimiento con validación de tipos Pydantic y OpenAPI automático. |
-| **Django & Flask** | <img src="https://skillicons.dev/icons?i=django,flask" width="58" /> | Desarrollo de servicios web, ORM, autenticación robusta y microservicios ligeros. |
+| **Django** | <img src="https://skillicons.dev/icons?i=django" width="28" /> | Desarrollo de servicios web, ORM, autenticación robusta y APIs escalables. |
 | **PHP & Laravel** | <img src="https://skillicons.dev/icons?i=php,laravel" width="58" /> | Arquitectura MVC, Eloquent ORM, migraciones, controladores y APIs RESTful. |
 | **Java** | <img src="https://skillicons.dev/icons?i=java" width="28" /> | Programación orientada a objetos (POO), patrones de diseño y robustez empresarial. |
 | **Kotlin** | <img src="https://skillicons.dev/icons?i=kotlin" width="28" /> | Desarrollo moderno con null-safety, coroutines, flows y programación funcional. |
