@@ -47,6 +47,17 @@
       color-scheme: dark
     }
 
+    :root[data-theme="light"] {
+      --bg: #f6f5f1;
+      --fg: #16161a;
+      --mut: #6b6b76;
+      --card: #ffffffcc;
+      --bd: #16161a1f;
+      --a: #6d28d9;
+      --b: #0891b2;
+      color-scheme: light
+    }
+
     html {
       scroll-behavior: smooth;
       scroll-padding-top: env(safe-area-inset-top, 0px)
@@ -197,6 +208,15 @@
       box-shadow: 0 0 0 4px var(--bd)
     }
 
+    .proj-card {
+      cursor: pointer;
+      transition: transform .15s ease-out, border-color .2s ease
+    }
+
+    .proj-card:hover {
+      border-color: color-mix(in srgb, var(--a) 55%, var(--bd))
+    }
+
     @media (prefers-reduced-motion:reduce) {
       * {
         animation: none !important;
@@ -271,6 +291,30 @@
         <circle cx="12" cy="12" r="10" />
         <path d="M12 18a6 6 0 0 0 0-12v12z" />
       </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+        <path d="M8 7h8" />
+        <path d="M8 11h6" />
+      </symbol>
+      <symbol id="i-id" viewBox="0 0 24 24">
+        <rect width="20" height="14" x="2" y="5" rx="2" />
+        <circle cx="8" cy="11" r="2" />
+        <path d="M14 10h4" />
+        <path d="M14 14h4" />
+        <path d="M5.5 16c.6-1.2 1.5-1.8 2.5-1.8s1.9.6 2.5 1.8" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+        <polyline points="2 17 12 22 22 17" />
+        <polyline points="2 12 12 17 22 12" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </symbol>
     </defs>
   </svg>
   <canvas id="bg"></canvas>
@@ -296,16 +340,21 @@
       <div>
         <p class="mono text-sm text-[var(--mut)] mb-4 flex items-center gap-2"><svg class="ic w-4 h-4">
             <use href="#i-code" />
-          </svg>&lt;desarrollador_full_stack /&gt;</p>
+          </svg>&lt;desarrollador_full_stack_y_android /&gt;</p>
         <h1 class="text-5xl sm:text-7xl font-bold leading-[1.02]">Juan M.<br><span class="grad">Cardona</span></h1>
-        <p class="mono text-xl sm:text-2xl mt-6 h-8"><span id="typed"></span><span class="blink">▍</span></p>
-        <p class="mt-6 text-[var(--mut)] max-w-md text-lg">Desarrollador Full Stack y Móvil enfocado en la construcción
-          de software escalable, modular y confiable. Experiencia en arquitecturas web modernas con React y Angular,
-          APIs RESTful con Python, Node.js y PHP, desarrollo nativo Android con Jetpack Compose y contenerización con
-          Docker.</p>
+        <p class="mono text-xl sm:text-2xl mt-6 min-h-[2.25rem]"><span id="typed"></span><span class="blink">▍</span></p>
+        <p class="mt-6 text-[var(--mut)] max-w-lg text-lg leading-relaxed">Desarrollador Full Stack y Móvil enfocado en
+          sistemas cliente-servidor robustos, seguros y listos para producción. Especialista en <strong
+            class="text-[var(--fg)]">Android nativo (Kotlin, Jetpack Compose, Clean Architecture, Hilt, Room y
+            Socket.IO)</strong> y backends escalables con <strong class="text-[var(--fg)]">Node.js, Python (FastAPI),
+            Laravel 12, PHP 8.2, MySQL, MongoDB y Docker</strong>.</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="#proyectos" class="px-6 py-3 rounded-full font-semibold text-white"
             style="background:linear-gradient(90deg,var(--a),var(--b))">Ver proyectos →</a>
+          <a href="proyectos/ctma-cursos.html" class="card px-6 py-3 font-semibold !rounded-full inline-flex items-center gap-2"><svg
+              class="ic w-4 h-4 text-[var(--a)]">
+              <use href="#i-phone" />
+            </svg>Apps Android</a>
           <a href="https://github.com/JuanManuelCM3331" target="_blank" rel="noopener"
             class="card px-6 py-3 font-semibold !rounded-full">GitHub ↗</a>
           <button type="button"
@@ -314,18 +363,18 @@
               <use href="#i-dl" />
             </svg><span>Descargar CV (PDF)</span></button>
         </div>
-        <div class="mt-10 grid grid-cols-3 gap-3 max-w-md">
+        <div class="mt-10 grid grid-cols-3 gap-3 max-w-lg">
           <div class="card p-4">
-            <div class="text-3xl font-bold grad" data-n="20">0</div>
-            <div class="text-xs text-[var(--mut)]">tecnologías clave</div>
+            <div class="text-3xl font-bold grad" data-n="2">0</div>
+            <div class="text-xs text-[var(--mut)]">apps Android full-stack</div>
           </div>
           <div class="card p-4">
-            <div class="text-3xl font-bold grad" data-n="28">0</div>
-            <div class="text-xs text-[var(--mut)]">repositorios</div>
+            <div class="text-3xl font-bold grad" data-n="6">0</div>
+            <div class="text-xs text-[var(--mut)]">proyectos destacados</div>
           </div>
           <div class="card p-4">
-            <div class="text-3xl font-bold grad" data-n="5">0</div>
-            <div class="text-xs text-[var(--mut)]">proyectos top</div>
+            <div class="text-3xl font-bold grad" data-n="25" data-suffix="+">0</div>
+            <div class="text-xs text-[var(--mut)]">tecnologías aplicadas</div>
           </div>
         </div>
       </div>
@@ -341,12 +390,12 @@
             style="transform:translateZ(40px)">
           <span
             class="card mono absolute -bottom-3 -left-2 px-3 py-1.5 text-xs flex items-center gap-1.5 shadow-lg border border-[var(--bd)]"
-            style="transform:translateZ(80px)"><img src="https://skillicons.dev/icons?i=react,kotlin"
-              alt="Full Stack & Android" class="h-4 inline rounded" /><span>Full Stack & Android</span></span>
+            style="transform:translateZ(80px)"><img src="https://skillicons.dev/icons?i=kotlin,androidstudio"
+              alt="Android Compose & Hilt" class="h-4 inline rounded" /><span>Android · Compose · Hilt</span></span>
           <span
             class="card mono absolute top-6 -right-4 px-3 py-1.5 text-xs flex items-center gap-1.5 shadow-lg border border-[var(--bd)]"
-            style="transform:translateZ(70px)"><img src="https://skillicons.dev/icons?i=docker,fastapi"
-              alt="Docker & APIs" class="h-4 inline rounded" /><span>Docker · APIs</span></span>
+            style="transform:translateZ(70px)"><img src="https://skillicons.dev/icons?i=nodejs,fastapi,docker"
+              alt="Full Stack & Docker" class="h-4 inline rounded" /><span>APIs · Docker · CI/CD</span></span>
         </div>
       </div>
     </div>
@@ -356,35 +405,37 @@
     <section id="sobre" class="max-w-6xl mx-auto pt-4 pb-8">
       <div class="grid md:grid-cols-3 gap-6">
         <div class="card p-6 rev md:col-span-2">
-          <div class="flex items-center gap-2 mb-3">
+          <div class="flex items-center gap-2 mb-3 flex-wrap">
             <span class="px-3 py-1 rounded-full text-xs mono font-semibold"
               style="background:linear-gradient(90deg,var(--a),var(--b));color:#fff">Perfil Profesional</span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs mono border border-[var(--bd)] text-[var(--mut)]">Full Stack
-              & Mobile</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs mono border border-[var(--bd)] text-[var(--mut)]">Android
+              Nativo · Full Stack · Seguridad</span>
           </div>
           <h2 class="text-3xl font-bold mb-3">Sobre <span class="grad">mí</span></h2>
           <p class="text-[var(--mut)] text-lg leading-relaxed mb-4">
-            Soy un <strong class="text-[var(--fg)]">Desarrollador Full Stack y Móvil</strong> enfocado en crear
-            soluciones tecnológicas integrales, modernas y de alto rendimiento. Mi experiencia abarca el ciclo de vida
-            completo de desarrollo: desde el diseño e implementación de interfaces intuitivas y responsivas con <strong
-              class="text-[var(--fg)]">React, Angular y Tailwind CSS</strong>, hasta la construcción de backends sólidos
-            y APIs RESTful escalables con <strong class="text-[var(--fg)]">Python (FastAPI, Django), Node.js, PHP
-              (Laravel) y Java</strong>.
+            Soy <strong class="text-[var(--fg)]">Desarrollador Full Stack y Móvil (Android)</strong> orientado a la
+            ingeniería de plataformas cliente-servidor completas, seguras y de alto rendimiento. En el ecosistema móvil
+            construyo apps nativas con <strong class="text-[var(--fg)]">Kotlin, Jetpack Compose (Material 3), Clean
+              Architecture, MVVM, Dagger Hilt, Room Offline-First, Retrofit y Socket.IO</strong>, aplicando cifrado en
+            hardware (<strong class="text-[var(--fg)]">AndroidKeyStore AES-256-GCM</strong>), subida por streaming,
+            caché LRU, CameraX, notas de voz y exportación nativa (<code class="mono text-xs">.xlsx</code> / <code
+              class="mono text-xs">.png</code>).
           </p>
           <p class="text-[var(--mut)] text-base leading-relaxed">
-            En el ecosistema móvil, desarrollo aplicaciones nativas para <strong class="text-[var(--fg)]">Android con
-              Jetpack Compose y Kotlin</strong>, integrando persistencia local offline-first con <strong
-              class="text-[var(--fg)]">Room DB</strong>. Aplico rigurosas buenas prácticas de ingeniería como
-            contenerización con <strong class="text-[var(--fg)]">Docker</strong>, diseño de <strong
-              class="text-[var(--fg)]">pruebas unitarias</strong> automatizadas para web y Android, redacción de
-            documentación técnica clara (OpenAPI/Swagger) y control de versiones colaborativo con <strong
-              class="text-[var(--fg)]">Git y GitHub</strong>.
+            En web y backend diseño APIs REST, tiempo real y sistemas empresariales con <strong
+              class="text-[var(--fg)]">Node.js (Express, Socket.IO), Python (FastAPI, SQLAlchemy 2, Alembic, Pandas),
+              PHP 8.2 (Laravel 12 y arquitecturas modulares PSR-4), React, Angular y Tailwind CSS</strong> sobre
+            <strong class="text-[var(--fg)]">MySQL 8, MongoDB y SQLite</strong>. Garantizo confiabilidad mediante
+            transacciones atómicas (<code class="mono text-xs text-[var(--fg)]">SELECT ... FOR UPDATE</code>),
+            auditoría inmutable SHA-256, <strong class="text-[var(--fg)]">Docker Compose</strong>, pipelines <strong
+              class="text-[var(--fg)]">CI/CD con GitHub Actions</strong> y pruebas automatizadas (<strong
+              class="text-[var(--fg)]">JUnit 4, Compose UI, Pytest, PHPUnit 11 y E2E/Concurrencia en Node.js</strong>).
           </p>
         </div>
         <div class="card p-6 rev space-y-4 text-sm">
           <div>
             <p class="mono text-xs text-[var(--a)]">ROL PRINCIPAL</p>
-            <p class="font-semibold">Full Stack & Mobile Developer</p>
+            <p class="font-semibold">Full Stack &amp; Mobile Developer</p>
           </div>
           <div>
             <p class="mono text-xs text-[var(--a)]">UBICACIÓN</p>
@@ -412,19 +463,19 @@
             class="w-3 h-3 rounded-full bg-yellow-400"></i><i class="w-3 h-3 rounded-full bg-green-400"></i></div>
         <p><span class="grad">juan@cv</span>:<span class="text-[var(--b)]">~</span>$ cat perfil.json</p>
         <pre class="text-[var(--mut)] overflow-x-auto text-xs sm:text-sm mt-1">{
-  "rol": "Desarrollador Full Stack & Mobile (Android)",
-  "frontend": ["React", "Angular", "Tailwind CSS", "JavaScript ES6+", "HTML5/CSS3"],
-  "backend": ["Python (FastAPI, Django)", "Node.js", "PHP (Laravel)", "Java", "Kotlin"],
-  "mobile": ["Android SDK (Jetpack Compose)", "Kotlin", "Room DB (Offline-First)", "MVVM"],
-  "databases": ["MySQL", "SQL Server", "MongoDB", "SQLite", "Room (Android)"],
-  "devops_testing": ["Docker (Contenedores)", "Git & GitHub", "Tests Unitarios (Android & Web)", "Documentación Técnica"],
+  "rol": "Desarrollador Full Stack & Mobile (Android Nativo)",
+  "mobile_android": ["Kotlin 2", "Jetpack Compose (Material 3)", "Clean Architecture + MVVM", "Dagger Hilt", "Room Offline-First", "DataStore", "Retrofit/OkHttp", "Socket.IO", "CameraX", "AndroidKeyStore (AES-256-GCM)"],
+  "backend_apis": ["Node.js (Express, Socket.IO, Multer)", "Python (FastAPI, SQLAlchemy 2, Alembic, Django)", "PHP 8.2 (Laravel 12, PSR-4 Modular)", "Java", "JWT + RBAC + Rate Limiting"],
+  "frontend_sdk": ["Tailwind CSS", "React", "Angular", "JavaScript ES6+ / ES Modules", "PWA Service Workers", "Jinja2 / Blade", "HTML5/CSS3"],
+  "databases_data": ["MySQL 8 (ACID, FOR UPDATE, LONGBLOB)", "SQLite / Room", "MongoDB ($jsonSchema, Aggregation)", "SQL Server", "Python Analytics (Pandas, NumPy, Plotly)"],
+  "devops_qa": ["Docker & Docker Compose", "GitHub Actions CI/CD", "JUnit 4 + Compose UI Tests", "Pytest", "PHPUnit 11", "Node E2E & Concurrency Tests", "OpenAPI / Swagger"],
   "disponibilidad": "Prácticas y Oportunidades Laborales Full Stack / Mobile"
 }</pre>
         <p class="mt-3"><span class="grad">juan@cv</span>:<span class="text-[var(--b)]">~</span>$ <span id="cmd"
-            class="text-[var(--mut)]">prueba escribir: help</span></p>
+            class="text-[var(--mut)]">prueba escribir: mobile o help</span></p>
         <input id="ci" class="mt-3 w-full bg-transparent border-b border-[var(--bd)] outline-none py-1 mono"
-          placeholder="escribe un comando y Enter (help, skills, stack, proyectos, devops, contacto)" autocomplete="off"
-          aria-label="Terminal">
+          placeholder="escribe un comando y Enter (help, mobile, proyectos, skills, seguridad, devops, contacto)"
+          autocomplete="off" aria-label="Terminal">
         <pre id="out" class="mt-3 whitespace-pre-wrap text-[var(--a)]"></pre>
       </div>
     </section>
@@ -437,123 +488,181 @@
             </svg>PORTAFOLIO DE SOFTWARE</p>
           <h2 class="text-4xl sm:text-5xl font-bold">Proyectos <span class="grad">destacados</span></h2>
         </div>
-        <p class="text-[var(--mut)] max-w-md text-sm">Aplicaciones completas con código limpio, arquitectura escalable y
-          buenas prácticas disponibles en GitHub.</p>
+        <p class="text-[var(--mut)] max-w-md text-sm">Haz clic en cualquier proyecto para abrir su panel dedicado con
+          capturas reales, arquitectura detallada y repositorio en GitHub.</p>
       </div>
+
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10" style="perspective:1000px">
 
-        <a href="https://github.com/JuanManuelCM3331/NewMediTrack" target="_blank" rel="noopener"
-          class="card tilt p-6 rev block">
-          <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
-              <use href="#i-heart" />
-            </svg></div>
-          <h3 class="text-2xl font-bold">MediTrack</h3>
-          <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">Plataforma web para seguimiento de citas,
-            tratamientos y métricas de salud con interfaz reactiva, moderna y accesible.</p>
-          <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=react" class="w-3.5 h-3.5 rounded-sm" />React</span>
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=tailwind" class="w-3.5 h-3.5 rounded-sm" />Tailwind</span>
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=js" class="w-3.5 h-3.5 rounded-sm" />JS</span>
+        <!-- 1. CTMA Cursos (Móvil Android + API) -->
+        <article class="card tilt proj-card p-6 rev flex flex-col justify-between"
+          data-href="proyectos/ctma-cursos.html">
+          <div>
+            <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
+                <use href="#i-phone" />
+              </svg></div>
+            <h3 class="text-2xl font-bold">CTMA Cursos</h3>
+            <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">LMS nativo Android + API Node.js/MySQL con Clean
+              Architecture, Hilt, Room Offline-First, chat con notas de voz, JWT en AndroidKeyStore y exportación Excel
+              (.xlsx).</p>
+            <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=kotlin" class="w-3.5 h-3.5 rounded-sm" alt="Kotlin" />Kotlin</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=androidstudio" class="w-3.5 h-3.5 rounded-sm"
+                  alt="Jetpack Compose" />Compose</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=nodejs" class="w-3.5 h-3.5 rounded-sm"
+                  alt="Node.js" />Node.js</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=sqlite" class="w-3.5 h-3.5 rounded-sm" alt="Room" />Room</span>
+            </div>
           </div>
-          <p class="mt-5 text-sm grad font-semibold">Ver repo en GitHub ↗</p>
-        </a>
+          <div class="mt-5 flex items-center justify-between gap-2 text-sm">
+            <a href="proyectos/ctma-cursos.html" class="grad font-semibold hover:underline">Ver detalles →</a>
+            <a href="https://github.com/JuanManuelCM3331/Gestor-de-Aprendices" target="_blank" rel="noopener"
+              class="mono text-xs text-[var(--mut)] hover:text-[var(--fg)]">GitHub ↗</a>
+          </div>
+        </article>
 
-        <a href="https://github.com/JuanManuelCM3331/Youth-Employment-Bridge" target="_blank" rel="noopener"
-          class="card tilt p-6 rev block">
-          <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
-              <use href="#i-brief" />
-            </svg></div>
-          <h3 class="text-2xl font-bold">Youth Employment Bridge</h3>
-          <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">Portal web full stack que conecta a jóvenes con
-            ofertas de empleo: gestión de vacantes, postulaciones y panel administrativo con backend relacional.</p>
-          <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=laravel" class="w-3.5 h-3.5 rounded-sm" />Laravel / PHP</span>
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=mysql" class="w-3.5 h-3.5 rounded-sm" />MySQL</span>
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=js" class="w-3.5 h-3.5 rounded-sm" />JS</span>
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1"><svg
-                class="ic w-3 h-3">
-                <use href="#i-star" />
-              </svg>1</span>
+        <!-- 2. PréstamoLab CTMA (Móvil Android + Socket.IO) -->
+        <article class="card tilt proj-card p-6 rev flex flex-col justify-between"
+          data-href="proyectos/prestamolab.html">
+          <div>
+            <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
+                <use href="#i-flask" />
+              </svg></div>
+            <h3 class="text-2xl font-bold">PréstamoLab CTMA</h3>
+            <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">App Android + Socket.IO/MySQL para préstamos de
+              laboratorio con concurrencia atómica, Hilt MVVM, Room v2, CameraX, chat multimedia en vivo y certificado
+              PNG.</p>
+            <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=androidstudio" class="w-3.5 h-3.5 rounded-sm"
+                  alt="Jetpack Compose" />Compose</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=kotlin" class="w-3.5 h-3.5 rounded-sm" alt="Kotlin" />Kotlin</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)]">Socket.IO</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=mysql" class="w-3.5 h-3.5 rounded-sm" alt="MySQL" />MySQL</span>
+            </div>
           </div>
-          <p class="mt-5 text-sm grad font-semibold">Ver repo en GitHub ↗</p>
-        </a>
+          <div class="mt-5 flex items-center justify-between gap-2 text-sm">
+            <a href="proyectos/prestamolab.html" class="grad font-semibold hover:underline">Ver detalles →</a>
+            <a href="https://github.com/JuanManuelCM3331/Gestion-Prestamos-de-Materiales" target="_blank" rel="noopener"
+              class="mono text-xs text-[var(--mut)] hover:text-[var(--fg)]">GitHub ↗</a>
+          </div>
+        </article>
 
-        <a href="https://github.com/JuanManuelCM3331/New-Gestion-Aprendices" target="_blank" rel="noopener"
-          class="card tilt p-6 rev block">
-          <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
-              <use href="#i-shield" />
-            </svg></div>
-          <h3 class="text-2xl font-bold">Gestión de Aprendices</h3>
-          <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">Sistema administrativo para gestión de aprendices e
-            instructores, contenedorizado con Docker y diseñado bajo principios de ciberseguridad y DevOps.</p>
-          <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=docker" class="w-3.5 h-3.5 rounded-sm" />Docker</span>
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=php" class="w-3.5 h-3.5 rounded-sm" />PHP</span>
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=mysql" class="w-3.5 h-3.5 rounded-sm" />MySQL</span>
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1"><svg
-                class="ic w-3 h-3">
-                <use href="#i-star" />
-              </svg>1</span>
+        <!-- 3. MediTrack -->
+        <article class="card tilt proj-card p-6 rev flex flex-col justify-between" data-href="proyectos/meditrack.html">
+          <div>
+            <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
+                <use href="#i-heart" />
+              </svg></div>
+            <h3 class="text-2xl font-bold">MediTrack</h3>
+            <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">Plataforma clínica en FastAPI y MySQL para
+              control de tratamientos, stock y adherencia con modo adulto mayor, gestor de pacientes, Docker y Pytest.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=fastapi" class="w-3.5 h-3.5 rounded-sm"
+                  alt="FastAPI" />FastAPI</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=mysql" class="w-3.5 h-3.5 rounded-sm" alt="MySQL" />MySQL</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=docker" class="w-3.5 h-3.5 rounded-sm"
+                  alt="Docker" />Docker</span>
+            </div>
           </div>
-          <p class="mt-5 text-sm grad font-semibold">Ver repo en GitHub ↗</p>
-        </a>
+          <div class="mt-5 flex items-center justify-between gap-2 text-sm">
+            <a href="proyectos/meditrack.html" class="grad font-semibold hover:underline">Ver detalles →</a>
+            <a href="https://github.com/JuanManuelCM3331/NewMediTrack" target="_blank" rel="noopener"
+              class="mono text-xs text-[var(--mut)] hover:text-[var(--fg)]">GitHub ↗</a>
+          </div>
+        </article>
 
-        <a href="https://github.com/Ficha-3223875/Prestamo_Lab_CTMA" target="_blank" rel="noopener"
-          class="card tilt p-6 rev block">
-          <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
-              <use href="#i-flask" />
-            </svg></div>
-          <h3 class="text-2xl font-bold">PréstamoLab CTMA</h3>
-          <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">App Android nativa para control de préstamos de
-            equipos de laboratorio: catálogo reactivo, validación estricta de 8 reglas de negocio, arquitectura MVVM y
-            UI moderna con Jetpack Compose.</p>
-          <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=androidstudio" class="w-3.5 h-3.5 rounded-sm" />Jetpack Compose</span>
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=kotlin" class="w-3.5 h-3.5 rounded-sm" />Kotlin</span>
-            <span
-              class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5">MVVM</span>
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1"><svg
-                class="ic w-3 h-3">
-                <use href="#i-star" />
-              </svg>1</span>
+        <!-- 4. SGA 2.0 · Gestión de Aprendices -->
+        <article class="card tilt proj-card p-6 rev flex flex-col justify-between" data-href="proyectos/sga.html">
+          <div>
+            <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
+                <use href="#i-shield" />
+              </svg></div>
+            <h3 class="text-2xl font-bold">SGA 2.0 · Aprendices</h3>
+            <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">Sistema de permanencia migrado a Laravel 12 con
+              motor predictivo de riesgo, auditoría inmutable SHA-256, Docker y 5 pipelines CI/CD en GitHub Actions.</p>
+            <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=laravel" class="w-3.5 h-3.5 rounded-sm" alt="Laravel" />Laravel
+                12</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=docker" class="w-3.5 h-3.5 rounded-sm"
+                  alt="Docker" />Docker</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=githubactions" class="w-3.5 h-3.5 rounded-sm"
+                  alt="CI/CD" />CI/CD</span>
+            </div>
           </div>
-          <p class="mt-5 text-sm grad font-semibold">Ver repo en GitHub ↗</p>
-        </a>
+          <div class="mt-5 flex items-center justify-between gap-2 text-sm">
+            <a href="proyectos/sga.html" class="grad font-semibold hover:underline">Ver detalles →</a>
+            <a href="https://github.com/JuanManuelCM3331/New-Gestion-Aprendices" target="_blank" rel="noopener"
+              class="mono text-xs text-[var(--mut)] hover:text-[var(--fg)]">GitHub ↗</a>
+          </div>
+        </article>
 
-        <a href="https://github.com/Ficha-3223875-FormacionCTMA/Laboratorio_Android_FormacionCTMA" target="_blank"
-          rel="noopener" class="card tilt p-6 rev block">
-          <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
-              <use href="#i-phone" />
-            </svg></div>
-          <h3 class="text-2xl font-bold">ReportaCTMA</h3>
-          <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">Aplicación Android con arquitectura Offline-First:
-            persistencia local con Room DB, sincronización en segundo plano con API REST y suite de pruebas unitarias.
-          </p>
-          <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=kotlin" class="w-3.5 h-3.5 rounded-sm" />Kotlin</span>
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=sqlite" class="w-3.5 h-3.5 rounded-sm" />Room (SQLite)</span>
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
-                src="https://skillicons.dev/icons?i=jest" class="w-3.5 h-3.5 rounded-sm" />Tests Unitarios</span>
-            <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1"><svg
-                class="ic w-3 h-3">
-                <use href="#i-star" />
-              </svg>1</span>
+        <!-- 5. Youth Employment Bridge -->
+        <article class="card tilt proj-card p-6 rev flex flex-col justify-between" data-href="proyectos/yeb.html">
+          <div>
+            <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
+                <use href="#i-brief" />
+              </svg></div>
+            <h3 class="text-2xl font-bold">Youth Employment Bridge</h3>
+            <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">Portal de empleabilidad juvenil en PHP 8.2
+              modular (11 módulos) y MySQL con verificación PDF417/MRZ, protección a menores, Web Push, MongoDB y
+              analítica Python.</p>
+            <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=php" class="w-3.5 h-3.5 rounded-sm" alt="PHP" />PHP 8.2</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=mysql" class="w-3.5 h-3.5 rounded-sm" alt="MySQL" />MySQL</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=mongodb" class="w-3.5 h-3.5 rounded-sm"
+                  alt="MongoDB" />MongoDB</span>
+            </div>
           </div>
-          <p class="mt-5 text-sm grad font-semibold">Ver repo en GitHub ↗</p>
-        </a>
+          <div class="mt-5 flex items-center justify-between gap-2 text-sm">
+            <a href="proyectos/yeb.html" class="grad font-semibold hover:underline">Ver detalles →</a>
+            <a href="https://github.com/JuanManuelCM3331/Youth-Employment-Bridge" target="_blank" rel="noopener"
+              class="mono text-xs text-[var(--mut)] hover:text-[var(--fg)]">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- 6. Cédula Colombiana API & SDK -->
+        <article class="card tilt proj-card p-6 rev flex flex-col justify-between" data-href="proyectos/cedula.html">
+          <div>
+            <div class="mb-4 text-[var(--a)]"><svg class="ic w-10 h-10">
+                <use href="#i-id" />
+              </svg></div>
+            <h3 class="text-2xl font-bold">Cédula API &amp; SDK</h3>
+            <p class="text-[var(--mut)] mt-2 text-sm leading-relaxed">Ecosistema universal para escanear y validar
+              documentos colombianos (PDF417 / MRZ OCR) mediante SDK JS ES Module, API REST PHP 8+, Webhooks y widget
+              embebible.</p>
+            <div class="mt-5 flex flex-wrap gap-2 mono text-xs">
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=js" class="w-3.5 h-3.5 rounded-sm" alt="JS" />JS SDK</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=php" class="w-3.5 h-3.5 rounded-sm" alt="PHP" />PHP 8+</span>
+              <span class="px-2.5 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img
+                  src="https://skillicons.dev/icons?i=sqlite" class="w-3.5 h-3.5 rounded-sm"
+                  alt="SQLite" />SQLite</span>
+            </div>
+          </div>
+          <div class="mt-5 flex items-center justify-between gap-2 text-sm">
+            <a href="proyectos/cedula.html" class="grad font-semibold hover:underline">Ver detalles →</a>
+            <a href="https://github.com/JuanManuelCM3331/Transmutador-Cedula" target="_blank" rel="noopener"
+              class="mono text-xs text-[var(--mut)] hover:text-[var(--fg)]">GitHub ↗</a>
+          </div>
+        </article>
 
       </div>
     </section>
@@ -563,22 +672,22 @@
         <div>
           <p class="mono text-sm text-[var(--a)] mb-2 flex items-center gap-2"><svg class="ic w-4 h-4">
               <use href="#i-code" />
-            </svg>STACK TECNOLÓGICO & HERRAMIENTAS</p>
+            </svg>STACK TECNOLÓGICO &amp; HERRAMIENTAS</p>
           <h2 class="text-4xl sm:text-5xl font-bold">Mi <span class="grad">stack</span> tecnológico</h2>
         </div>
-        <p class="text-[var(--mut)] max-w-md text-sm">Tecnologías frontend, backend, desarrollo móvil Android, bases de
-          datos y DevOps que domino y aplico activamente.</p>
+        <p class="text-[var(--mut)] max-w-md text-sm">Tecnologías comprobadas en proyectos reales de Android nativo,
+          APIs cliente-servidor, bases de datos SQL/NoSQL, seguridad, analítica y DevOps.</p>
       </div>
 
       <!-- Master banner con Skill Icons (estilo README.md) -->
       <div class="card p-6 rev text-center mb-8 border border-[var(--bd)]">
-        <p class="mono text-xs uppercase tracking-wider text-[var(--a)] mb-2 font-semibold">Ecosistema Full Stack &
+        <p class="mono text-xs uppercase tracking-wider text-[var(--a)] mb-2 font-semibold">Ecosistema Full Stack &amp;
           Mobile en Producción</p>
-        <p class="text-[var(--mut)] text-sm mb-4">Frontend · Backend · Android Nativo · Bases de Datos · DevOps &
+        <p class="text-[var(--mut)] text-sm mb-4">Frontend · Backend · Android Nativo · Bases de Datos · DevOps &amp;
           Testing</p>
         <p align="center" class="my-3">
           <img
-            src="https://skillicons.dev/icons?i=html,css,js,react,angular,tailwind,nodejs,py,fastapi,django,laravel,php,java,kotlin,androidstudio,mysql,mongodb,sqlite,docker,git,github,jest&perline=12"
+            src="https://skillicons.dev/icons?i=html,css,js,react,angular,tailwind,nodejs,express,py,fastapi,django,laravel,php,java,kotlin,androidstudio,gradle,mysql,mongodb,sqlite,docker,githubactions,git,github,postman,vscode&perline=13"
             alt="Stack Completo de Juan M. Cardona"
             class="hover:scale-105 transition-transform duration-300 drop-shadow-md max-w-full" />
         </p>
@@ -592,7 +701,7 @@
           <div>
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-bold text-lg flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>Frontend & UI
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>Frontend &amp; UI
               </h3>
               <span class="mono text-xs text-[var(--mut)] px-2 py-0.5 rounded border border-[var(--bd)]">Web</span>
             </div>
@@ -601,26 +710,31 @@
                 class="h-9" />
             </div>
             <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Diseño y desarrollo de interfaces reactivas,
-              componentes modulares, diseño responsivo y optimización web.</p>
+              componentes modulares, SDKs ES Module, PWA Push y diseño responsivo.</p>
             <div class="flex flex-wrap gap-2 mono text-xs">
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=react" class="w-4 h-4 rounded" />React.js</span>
+                  src="https://skillicons.dev/icons?i=react" class="w-4 h-4 rounded" alt="React" />React.js</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=angular" class="w-4 h-4 rounded" />Angular</span>
+                  src="https://skillicons.dev/icons?i=angular" class="w-4 h-4 rounded" alt="Angular" />Angular</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=tailwind" class="w-4 h-4 rounded" />Tailwind CSS</span>
+                  src="https://skillicons.dev/icons?i=tailwind" class="w-4 h-4 rounded" alt="Tailwind" />Tailwind
+                CSS</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=js" class="w-4 h-4 rounded" />JavaScript (ES6+)</span>
+                  src="https://skillicons.dev/icons?i=js" class="w-4 h-4 rounded" alt="JavaScript" />JavaScript
+                (ES6+)</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=html" class="w-4 h-4 rounded" />HTML5</span>
+                  src="https://skillicons.dev/icons?i=html" class="w-4 h-4 rounded" alt="HTML5" />HTML5</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=css" class="w-4 h-4 rounded" />CSS3</span>
+                  src="https://skillicons.dev/icons?i=css" class="w-4 h-4 rounded" alt="CSS3" />CSS3</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition">Jinja2
+                · Blade · PWA Push</span>
             </div>
           </div>
         </div>
@@ -630,41 +744,42 @@
           <div>
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-bold text-lg flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>Backend & APIs
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>Backend &amp; APIs
               </h3>
               <span class="mono text-xs text-[var(--mut)] px-2 py-0.5 rounded border border-[var(--bd)]">Server</span>
             </div>
             <div class="mb-4">
-              <img src="https://skillicons.dev/icons?i=nodejs,py,fastapi,django,laravel,php,java"
+              <img src="https://skillicons.dev/icons?i=nodejs,express,py,fastapi,django,laravel,php,java"
                 alt="Backend Icons" class="h-9" />
             </div>
-            <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Construcción de APIs RESTful seguras,
-              microservicios, lógica de negocio robusta, autenticación y middlewares.</p>
+            <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Construcción de APIs RESTful seguras, tiempo real
+              con Socket.IO, arquitectura en capas, autenticación JWT/RBAC y middlewares.</p>
             <div class="flex flex-wrap gap-2 mono text-xs">
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=nodejs" class="w-4 h-4 rounded" />Node.js</span>
+                  src="https://skillicons.dev/icons?i=nodejs" class="w-4 h-4 rounded" alt="Node.js" />Node.js ·
+                Express</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=py" class="w-4 h-4 rounded" />Python</span>
+                  src="https://skillicons.dev/icons?i=py" class="w-4 h-4 rounded" alt="Python" />Python</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=fastapi" class="w-4 h-4 rounded" />FastAPI</span>
+                  src="https://skillicons.dev/icons?i=fastapi" class="w-4 h-4 rounded" alt="FastAPI" />FastAPI ·
+                SQLAlchemy</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=django" class="w-4 h-4 rounded" />Django</span>
+                  src="https://skillicons.dev/icons?i=django" class="w-4 h-4 rounded" alt="Django" />Django</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=laravel" class="w-4 h-4 rounded" />Laravel</span>
+                  src="https://skillicons.dev/icons?i=laravel" class="w-4 h-4 rounded" alt="Laravel" />Laravel 12</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=php" class="w-4 h-4 rounded" />PHP</span>
+                  src="https://skillicons.dev/icons?i=php" class="w-4 h-4 rounded" alt="PHP" />PHP 8.2</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=java" class="w-4 h-4 rounded" />Java</span>
+                  src="https://skillicons.dev/icons?i=java" class="w-4 h-4 rounded" alt="Java" />Java</span>
               <span
-                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=kotlin" class="w-4 h-4 rounded" />Kotlin</span>
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition">Socket.IO</span>
             </div>
           </div>
         </div>
@@ -674,31 +789,38 @@
           <div>
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-bold text-lg flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>Android & Móvil
+                <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>Android &amp; Móvil
               </h3>
               <span class="mono text-xs text-[var(--mut)] px-2 py-0.5 rounded border border-[var(--bd)]">Mobile</span>
             </div>
             <div class="mb-4">
-              <img src="https://skillicons.dev/icons?i=androidstudio,kotlin,sqlite" alt="Android Icons" class="h-9" />
+              <img src="https://skillicons.dev/icons?i=androidstudio,kotlin,gradle,sqlite" alt="Android Icons"
+                class="h-9" />
             </div>
-            <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Desarrollo móvil nativo con UI declarativa en
-              Jetpack Compose, persistencia Room y arquitectura MVVM Offline-First.</p>
+            <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Desarrollo móvil nativo con Jetpack Compose, Clean
+              MVVM, Hilt, Room Offline-First, Socket.IO, CameraX y seguridad KeyStore.</p>
             <div class="flex flex-wrap gap-2 mono text-xs">
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=androidstudio" class="w-4 h-4 rounded" />Jetpack Compose</span>
+                  src="https://skillicons.dev/icons?i=androidstudio" class="w-4 h-4 rounded" alt="Compose" />Jetpack
+                Compose</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=kotlin" class="w-4 h-4 rounded" />Kotlin Coroutines</span>
+                  src="https://skillicons.dev/icons?i=kotlin" class="w-4 h-4 rounded" alt="Kotlin" />Kotlin ·
+                Coroutines</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=sqlite" class="w-4 h-4 rounded" />Room (Persistencia)</span>
+                  src="https://skillicons.dev/icons?i=sqlite" class="w-4 h-4 rounded" alt="Room" />Room
+                (Offline-First)</span>
               <span
-                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition">Patrón
-                MVVM</span>
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition">Dagger
+                Hilt · MVVM</span>
               <span
-                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition">Offline-First
-                & Retrofit</span>
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition">Retrofit
+                · Socket.IO</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition">CameraX
+                · KeyStore</span>
             </div>
           </div>
         </div>
@@ -715,24 +837,26 @@
             <div class="mb-4">
               <img src="https://skillicons.dev/icons?i=mysql,mongodb,sqlite" alt="Database Icons" class="h-9" />
             </div>
-            <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Modelado relacional y NoSQL, consultas complejas,
-              integridad referencial y persistencia local para dispositivos móviles.</p>
+            <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Modelado relacional ACID, concurrencia atómica,
+              contratos NoSQL, persistencia móvil Room y analítica KPI en Python.</p>
             <div class="flex flex-wrap gap-2 mono text-xs">
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=mysql" class="w-4 h-4 rounded" />MySQL</span>
+                  src="https://skillicons.dev/icons?i=mysql" class="w-4 h-4 rounded" alt="MySQL" />MySQL 8</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" class="w-4 h-4 rounded" />SQL Server</span>
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg"
+                  class="w-4 h-4 rounded" alt="SQL Server" />SQL Server</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=mongodb" class="w-4 h-4 rounded" />MongoDB</span>
+                  src="https://skillicons.dev/icons?i=mongodb" class="w-4 h-4 rounded" alt="MongoDB" />MongoDB</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=sqlite" class="w-4 h-4 rounded" />SQLite</span>
+                  src="https://skillicons.dev/icons?i=sqlite" class="w-4 h-4 rounded" alt="SQLite" />SQLite &amp;
+                Room</span>
               <span
-                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=sqlite" class="w-4 h-4 rounded" />Room (Android)</span>
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition">Pandas
+                · Plotly</span>
             </div>
           </div>
         </div>
@@ -742,38 +866,43 @@
           <div>
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-bold text-lg flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>DevOps, Pruebas & Calidad de Software
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>DevOps, Pruebas &amp; Calidad de Software
               </h3>
               <span
                 class="mono text-xs text-[var(--mut)] px-2 py-0.5 rounded border border-[var(--bd)]">Reliability</span>
             </div>
             <div class="mb-4">
-              <img src="https://skillicons.dev/icons?i=docker,git,github,jest,postman,vscode" alt="DevOps Icons"
-                class="h-9" />
+              <img src="https://skillicons.dev/icons?i=docker,githubactions,git,github,postman,vscode"
+                alt="DevOps Icons" class="h-9" />
             </div>
-            <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Estandarización en contenedores Docker, pruebas
-              unitarias para web y Android, documentación técnica profesional y flujos de trabajo con Git/GitHub.</p>
+            <p class="text-xs text-[var(--mut)] mb-4 leading-relaxed">Contenerización con Docker Compose, pipelines
+              CI/CD en GitHub Actions, seguridad aplicada, pruebas automatizadas multi-stack y documentación técnica.</p>
             <div class="flex flex-wrap gap-2 mono text-xs">
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=docker" class="w-4 h-4 rounded" />Docker (Contenerización)</span>
+                  src="https://skillicons.dev/icons?i=docker" class="w-4 h-4 rounded" alt="Docker" />Docker &amp;
+                Compose</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=git" class="w-4 h-4 rounded" />Git & GitFlow</span>
+                  src="https://skillicons.dev/icons?i=githubactions" class="w-4 h-4 rounded"
+                  alt="GitHub Actions" />GitHub Actions CI/CD</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=github" class="w-4 h-4 rounded" />GitHub</span>
+                  src="https://skillicons.dev/icons?i=git" class="w-4 h-4 rounded" alt="Git" />Git &amp; GitFlow</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=jest" class="w-4 h-4 rounded" />Tests Unitarios (Android &
-                Web)</span>
+                  src="https://skillicons.dev/icons?i=github" class="w-4 h-4 rounded" alt="GitHub" />GitHub</span>
+              <span
+                class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition">JUnit
+                · Compose UI · Pytest · PHPUnit</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=postman" class="w-4 h-4 rounded" />Documentación Técnica
-                (OpenAPI/Swagger)</span>
+                  src="https://skillicons.dev/icons?i=postman" class="w-4 h-4 rounded" alt="OpenAPI" />OpenAPI /
+                Swagger</span>
               <span
                 class="px-2.5 py-1.5 rounded-lg border border-[var(--bd)] inline-flex items-center gap-1.5 hover:border-[var(--a)] transition"><img
-                  src="https://skillicons.dev/icons?i=vscode" class="w-4 h-4 rounded" />VS Code & Android Studio</span>
+                  src="https://skillicons.dev/icons?i=vscode" class="w-4 h-4 rounded" alt="VS Code" />VS Code &amp;
+                Android Studio</span>
             </div>
           </div>
         </div>
@@ -813,37 +942,43 @@
           <ul class="tl ml-3 pl-8 space-y-10">
             <li class="rev">
               <p class="mono text-sm text-[var(--a)]">2026 – Presente</p>
-              <h3 class="text-xl font-bold">Desarrollador Full Stack & Móvil</h3>
-              <p class="mono text-xs text-[var(--mut)] mb-2">Desarrollo Web, Móvil y DevOps</p>
+              <h3 class="text-xl font-bold">Desarrollador Full Stack &amp; Mobile (Android)</h3>
+              <p class="mono text-xs text-[var(--mut)] mb-2">Plataformas Cliente-Servidor · Android Nativo · DevOps &amp;
+                Seguridad</p>
               <ul class="mt-2 space-y-1.5 text-[var(--mut)] list-disc pl-5 text-sm">
-                <li>Desarrollo de aplicaciones web y móviles end-to-end con React, Angular, Tailwind CSS, Node.js,
-                  Python (FastAPI/Django) y PHP (Laravel).</li>
-                <li>Construcción de aplicaciones nativas en Android con Jetpack Compose y Kotlin, aplicando persistencia
-                  local con Room DB y arquitectura Offline-First con MVVM.</li>
-                <li>Diseño, modelado y consultas avanzadas en bases de datos relacionales (MySQL, SQL Server) y no
-                  relacionales (MongoDB).</li>
-                <li>Contenerización de aplicaciones con Docker para estandarizar entornos de desarrollo y despliegues
-                  reproducibles.</li>
-                <li>Implementación de pruebas unitarias automatizadas para componentes web y módulos Android,
-                  garantizando estabilidad y calidad de código.</li>
-                <li>Redacción de documentación técnica profesional (especificaciones OpenAPI/Swagger, diagramas de
-                  arquitectura y guías de despliegue).</li>
-                <li>Flujos de trabajo colaborativos con Git y GitHub aplicando buenas prácticas (ramas, pull requests y
-                  code reviews).</li>
+                <li><strong class="text-[var(--fg)]">Apps Android Full-Stack (SENA CTMA):</strong> Construcción de
+                  <strong>CTMA Cursos</strong> (LMS nativo en Clean Architecture + Hilt + Room v6 + Node.js/MySQL con
+                  chat grupal/1-a-1, notas de voz, visor zoom y exportación Excel <code class="mono text-xs">.xlsx</code>)
+                  y <strong>PréstamoLab CTMA</strong> (Hilt + Room v2 + Socket.IO + CameraX + certificados <code
+                    class="mono text-xs">.png</code> y préstamos atómicos <code class="mono text-xs">SELECT ... FOR
+                    UPDATE</code>).</li>
+                <li><strong class="text-[var(--fg)]">Seguridad y Rendimiento en Producción:</strong> Cifrado de JWT en
+                  <code class="mono text-xs">AndroidKeyStore</code> (AES-256-GCM), revocación <code
+                    class="mono text-xs">jti</code>, OTP, validación de archivos por <em>Magic Bytes</em> / <code
+                    class="mono text-xs">finfo</code>, subida streaming (8 KB), caché <code
+                    class="mono text-xs">LruCache</code>, eliminación de consultas N+1, auditoría inmutable SHA-256 y
+                  cabeceras CSP/HSTS.</li>
+                <li><strong class="text-[var(--fg)]">Backend Web, SDKs y Analítica:</strong> Desarrollo de
+                  <strong>MediTrack</strong> (FastAPI, SQLAlchemy 2, Alembic, MySQL, Pytest), <strong>SGA 2.0</strong>
+                  (Laravel 12 MVC + Services/Repositories + motor predictivo de riesgo), <strong>Youth Employment
+                    Bridge</strong> (PHP 8.2 PSR-4, PWA Web Push, MongoDB y analítica Python) y <strong>Cédula API &amp;
+                    SDK</strong> (PDF417/MRZ OCR).</li>
+                <li><strong class="text-[var(--fg)]">DevOps y QA Multi-Stack:</strong> Contenerización reproducible con
+                  Docker Compose, 5 workflows CI/CD en GitHub Actions y pruebas automatizadas en JUnit 4, Compose UI,
+                  Pytest, PHPUnit 11, E2E y concurrencia atómica en Node.js.</li>
               </ul>
             </li>
             <li class="rev">
               <p class="mono text-sm text-[var(--a)]">2025</p>
-              <h3 class="text-xl font-bold">Proyectos de Software & Formación Técnica</h3>
-              <p class="mono text-xs text-[var(--mut)] mb-2">Sistemas de Información y Desarrollo de Software</p>
+              <h3 class="text-xl font-bold">Fundamentos de Ingeniería de Software &amp; Proyectos Base</h3>
+              <p class="mono text-xs text-[var(--mut)] mb-2">Arquitectura, Bases de Datos y Desarrollo Web/Móvil</p>
               <ul class="mt-2 space-y-1.5 text-[var(--mut)] list-disc pl-5 text-sm">
-                <li>Construcción de soluciones de software aplicando lógica algorítmica sólida, estructuras de datos
-                  avanzadas y patrones de diseño (MVC, MVVM).</li>
-                <li>Diseño de interfaces intuitivas y responsivas centradas en la experiencia de usuario (UI/UX) y
-                  accesibilidad.</li>
-                <li>Integración de persistencia de datos local y remota mediante APIs RESTful y bases de datos SQL y
-                  NoSQL.</li>
-                <li>Documentación técnica y control de versiones sistemático para el ciclo de vida del software.</li>
+                <li>Construcción de módulos web y móviles aplicando patrones de arquitectura (MVC, MVVM, Repository,
+                  Service Layer) y programación orientada a objetos (Java, PHP, Kotlin, Python).</li>
+                <li>Modelado relacional en MySQL/SQL Server, consumo de APIs RESTful y diseño de interfaces accesibles y
+                  responsivas centradas en experiencia de usuario.</li>
+                <li>Documentación formal de ingeniería (Historias de Usuario, Planes de Pruebas, Matrices de Riesgos,
+                  Changelogs SemVer) y flujos colaborativos con Git/GitHub (PRs y code reviews).</li>
               </ul>
             </li>
           </ul>
@@ -906,22 +1041,29 @@
         </svg>Cra 71 #37-350, Itagüí, Antioquia</p>
     </section>
   </main>
+
   <footer class="text-center py-8 mono text-xs text-[var(--mut)]">© 2026 Juan M. Cardona · hecho con Tailwind +
     JavaScript</footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script>
     const $ = s => document.querySelector(s);
-    // tema
+    // tema persistente sincronizado con proyectos.html
     const R = document.documentElement;
-    $('#th').onclick = () => { const d = getComputedStyle(R).getPropertyValue('--bg').trim() === '#0b0b10'; R.dataset.theme = d ? 'light' : 'dark' };
+    try { const saved = localStorage.getItem('cv-theme'); if (saved) R.dataset.theme = saved } catch (_) { }
+    $('#th').onclick = () => {
+      const isDark = R.dataset.theme === 'dark' || (!R.dataset.theme && matchMedia('(prefers-color-scheme:dark)').matches);
+      const next = isDark ? 'light' : 'dark';
+      R.dataset.theme = next;
+      try { localStorage.setItem('cv-theme', next) } catch (_) { }
+    };
     // typing
     const roles = [
       'Desarrollador Full Stack',
       'Mobile Developer (Android & Compose)',
-      'Backend & APIs (Python, Node, PHP)',
-      'Frontend con React & Angular',
-      'Docker · Clean Code · Testing'
+      'Backend & APIs (Node, FastAPI, Laravel)',
+      'Offline-First · Socket.IO · Clean Code',
+      'Docker · CI/CD · Seguridad & Testing'
     ];
     let ri = 0, ci = 0, del = false;
     (function ty() {
@@ -933,37 +1075,49 @@
 
     // Marquee de tecnologías con iconos oficiales
     const techList = [
-      { name: 'React', icon: 'react' },
-      { name: 'Angular', icon: 'angular' },
-      { name: 'Tailwind CSS', icon: 'tailwind' },
-      { name: 'JavaScript', icon: 'js' },
-      { name: 'HTML5', icon: 'html' },
-      { name: 'CSS3', icon: 'css' },
+      { name: 'Kotlin 2', icon: 'kotlin' },
+      { name: 'Jetpack Compose', icon: 'androidstudio' },
+      { name: 'Gradle / KSP', icon: 'gradle' },
+      { name: 'Room DB (Offline-First)', icon: 'sqlite' },
       { name: 'Node.js', icon: 'nodejs' },
+      { name: 'Express + Socket.IO', icon: 'express' },
       { name: 'Python', icon: 'py' },
       { name: 'FastAPI', icon: 'fastapi' },
       { name: 'Django', icon: 'django' },
-      { name: 'Laravel', icon: 'laravel' },
-      { name: 'PHP', icon: 'php' },
+      { name: 'Laravel 12', icon: 'laravel' },
+      { name: 'PHP 8.2', icon: 'php' },
+      { name: 'React', icon: 'react' },
+      { name: 'Angular', icon: 'angular' },
+      { name: 'Tailwind CSS', icon: 'tailwind' },
+      { name: 'JavaScript ES6+', icon: 'js' },
       { name: 'Java', icon: 'java' },
-      { name: 'Kotlin', icon: 'kotlin' },
-      { name: 'Jetpack Compose', icon: 'androidstudio' },
-      { name: 'Room DB', icon: 'sqlite' },
-      { name: 'MySQL', icon: 'mysql' },
+      { name: 'MySQL 8', icon: 'mysql' },
       { name: 'MongoDB', icon: 'mongodb' },
-      { name: 'SQLite', icon: 'sqlite' },
-      { name: 'Docker', icon: 'docker' },
+      { name: 'Docker Compose', icon: 'docker' },
+      { name: 'GitHub Actions', icon: 'githubactions' },
       { name: 'Git & GitHub', icon: 'git' },
-      { name: 'Tests Unitarios', icon: 'jest' }
+      { name: 'OpenAPI / Postman', icon: 'postman' }
     ];
     const mq = techList.map(t => `<span class="card px-4 py-2.5 inline-flex items-center gap-2 whitespace-nowrap"><img src="https://skillicons.dev/icons?i=${t.icon}" class="w-5 h-5 rounded" alt="${t.name}"><span>${t.name}</span></span>`).join('');
     const mqEl = $('#mq');
     if (mqEl) mqEl.innerHTML = mq + mq;
 
     // reveal + contadores + barras
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.querySelectorAll('[data-w]').forEach(b => b.style.width = b.dataset.w + '%'); io.unobserve(e.target) } }), { threshold: .15 });
-    document.querySelectorAll('.rev').forEach((e, i) => { e.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(e) });
-    document.querySelectorAll('[data-n]').forEach(el => { const n = +el.dataset.n; let c = 0; const s = setInterval(() => { c++; el.textContent = c; if (c >= n) clearInterval(s) }, 900 / n) });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.querySelectorAll('[data-w]').forEach(b => b.style.width = b.dataset.w + '%'); io.unobserve(e.target) } }), { threshold: .12 });
+    document.querySelectorAll('.rev').forEach((e, i) => { e.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(e) });
+    document.querySelectorAll('[data-n]').forEach(el => {
+      const n = +el.dataset.n, suf = el.dataset.suffix || '';
+      let c = 0;
+      const s = setInterval(() => { c++; el.textContent = c + (c >= n ? suf : ''); if (c >= n) clearInterval(s) }, Math.max(25, 850 / n));
+    });
+
+    // clic en tarjeta de proyecto dirige al panel dedicado proyectos.html
+    document.querySelectorAll('.proj-card[data-href]').forEach(card => {
+      card.addEventListener('click', e => {
+        if (e.target.closest('a, button')) return;
+        window.location.href = card.dataset.href;
+      });
+    });
 
     // estadísticas reales de GitHub (en vivo)
     (async () => {
@@ -973,7 +1127,7 @@
         const ctl = new AbortController(); setTimeout(() => ctl.abort(), 8000);
         const rs = await (await fetch('https://api.github.com/users/JuanManuelCM3331/repos?per_page=100', { signal: ctl.signal })).json();
         if (!Array.isArray(rs)) throw 0;
-        const urls = rs.filter(r => !r.fork).map(r => r.languages_url).concat(['Ficha-3223875/Prestamo_Lab_CTMA', 'Ficha-3223875-FormacionCTMA/Laboratorio_Android_FormacionCTMA'].map(x => `https://api.github.com/repos/${x}/languages`));
+        const urls = [...new Set(rs.filter(r => !r.fork).map(r => r.languages_url))];
         const out = await Promise.allSettled(urls.map(u => fetch(u).then(r => r.json())));
         const t = {}; out.forEach(o => { if (o.status === 'fulfilled') for (const k in o.value) if (typeof o.value[k] === 'number') t[k] = (t[k] || 0) + o.value[k] });
         const sum = Object.values(t).reduce((a, b) => a + b, 0); if (!sum) throw 0;
@@ -981,83 +1135,109 @@
         box.innerHTML = top.map(([k, v]) => { const p = (v * 100 / sum).toFixed(1); return `<div><div class="flex justify-between mono text-sm mb-1"><span>${k}</span><span class="text-[var(--mut)]">${p}%</span></div><div class="h-2 rounded-full" style="background:var(--bd)"><i class="block h-full rounded-full" style="width:${p}%;background:${col[k] || 'var(--a)'}"></i></div></div>` }).join('');
         if (!window.__img) { st.textContent = '● métricas en tiempo real'; st.style.color = '#22c55e' }
       } catch (e) {
-        box.innerHTML = '<p class="text-sm text-[var(--mut)]">Aquí se calculan los porcentajes reales con la API de GitHub. Esta vista previa no puede conectarse a GitHub; al alojar la página (GitHub Pages, Netlify, Vercel) se activa sola.</p><div class="flex flex-wrap gap-2 mono text-sm">' + ['PHP', 'HTML', 'Kotlin', 'JavaScript', 'Python'].map(k => `<span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">${k}</span>`).join('') + '</div>';
+        box.innerHTML = '<p class="text-sm text-[var(--mut)]">Aquí se calculan los porcentajes reales con la API de GitHub. Esta vista previa no puede conectarse a GitHub; al alojar la página (GitHub Pages, Netlify, Vercel) se activa sola.</p><div class="flex flex-wrap gap-2 mono text-sm">' + ['Kotlin', 'PHP', 'JavaScript', 'Python', 'HTML', 'Blade'].map(k => `<span class="px-3 py-1.5 rounded-full border border-[var(--bd)]">${k}</span>`).join('') + '</div>';
         if (!window.__img) st.textContent = 'sin conexión a GitHub';
       }
     })();
 
     function buildCvPdf(jsPDF, photo) {
       const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-      const W = 210, H = 297, M = 16; let y = 0;
-      const C = { ink: [26, 26, 34], mut: [85, 85, 100], acc: [109, 40, 217] };
+      const W = 210, H = 297, M = 15; let y = 0;
+      const C = { ink: [26, 26, 34], mut: [85, 85, 100], acc: [109, 40, 217], teal: [8, 145, 178] };
       const lh = s => s * 0.42;
       const ensure = h => { if (y + h > H - 14) { doc.addPage(); y = M } };
       // cabecera
-      doc.setFillColor(24, 22, 36); doc.rect(0, 0, W, 56, 'F');
-      doc.setFillColor(167, 139, 250); doc.circle(W - M - 17, 28, 17.4, 'F');
-      if (photo) doc.addImage(photo, 'PNG', W - M - 34, 11, 34, 34 * 1);
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(23); doc.setTextColor(255, 255, 255); doc.text('Juan M. Cardona', M, 19);
-      doc.setFontSize(10.5); doc.setTextColor(167, 139, 250); doc.text('DESARROLLADOR FULL STACK & MOBILE (ANDROID)', M, 26);
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(225, 225, 235);
-      doc.text('Ubicacion: Cra 71 #37-350, Itagui, Antioquia  |  Correo: juanma3331@gmail.com', M, 34);
-      doc.text('GitHub: https://github.com/JuanManuelCM3331', M, 40);
-      doc.text('LinkedIn: https://www.linkedin.com/in/juan-manuel-cardona-molina-b0958a311/', M, 46);
-      doc.text('Disponibilidad: Prácticas y Oportunidades Laborales', M, 52);
-      y = 65;
-      const section = t => { ensure(25); y += 5; doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(...C.acc); doc.text(t, M, y); doc.setDrawColor(...C.acc); doc.setLineWidth(.4); doc.line(M, y + 1.8, W - M, y + 1.8); y += 6.5 };
-      const para = (t, o = {}) => { const s = o.size || 9.5, ind = o.indent || 0; doc.setFont('helvetica', o.bold ? 'bold' : 'normal'); doc.setFontSize(s); doc.setTextColor(...(o.color || C.ink)); const L = doc.splitTextToSize(t, W - 2 * M - ind); ensure(L.length * lh(s)); doc.text(L, M + ind, y + s * 0.32); y += L.length * lh(s) + (o.gap ?? 1.2) };
-      const bullet = t => { const s = 8.8; doc.setFont('helvetica', 'normal'); doc.setFontSize(s); doc.setTextColor(...C.ink); const L = doc.splitTextToSize(t, W - 2 * M - 6); ensure(L.length * lh(s) + 1); doc.setFillColor(...C.acc); doc.circle(M + 2, y + s * 0.32 - 1, 0.9, 'F'); doc.text(L, M + 6, y + s * 0.32); y += L.length * lh(s) + 1.5 };
-      const head = (t, sub) => { ensure(16); para(t, { bold: true, size: 9.8, gap: .4 }); if (sub) para(sub, { color: C.mut, size: 8.5, gap: 1.2 }) };
+      doc.setFillColor(24, 22, 36); doc.rect(0, 0, W, 54, 'F');
+      doc.setFillColor(167, 139, 250); doc.circle(W - M - 16, 27, 16.4, 'F');
+      if (photo) doc.addImage(photo, 'PNG', W - M - 32, 11, 32, 32);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.setTextColor(255, 255, 255); doc.text('Juan M. Cardona', M, 18);
+      doc.setFontSize(10); doc.setTextColor(167, 139, 250); doc.text('DESARROLLADOR FULL STACK & MOBILE (ANDROID NATIVO)', M, 25);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.3); doc.setTextColor(225, 225, 235);
+      doc.text('Ubicación: Cra 71 #37-350, Itagüí, Antioquia  |  Correo: juanma3331@gmail.com', M, 33);
+      doc.text('GitHub: https://github.com/JuanManuelCM3331', M, 39);
+      doc.text('LinkedIn: https://www.linkedin.com/in/juan-manuel-cardona-molina-b0958a311/', M, 45);
+      doc.text('Disponibilidad: Prácticas y Oportunidades Laborales Full Stack / Mobile', M, 50.5);
+      y = 61;
+      const section = t => { ensure(20); y += 4; doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(...C.acc); doc.text(t, M, y); doc.setDrawColor(...C.acc); doc.setLineWidth(.4); doc.line(M, y + 1.6, W - M, y + 1.6); y += 6 };
+      const para = (t, o = {}) => { const s = o.size || 9, ind = o.indent || 0; doc.setFont('helvetica', o.bold ? 'bold' : 'normal'); doc.setFontSize(s); doc.setTextColor(...(o.color || C.ink)); const L = doc.splitTextToSize(t, W - 2 * M - ind); ensure(L.length * lh(s)); doc.text(L, M + ind, y + s * 0.32); y += L.length * lh(s) + (o.gap ?? 1.1) };
+      const bullet = t => { const s = 8.5; doc.setFont('helvetica', 'normal'); doc.setFontSize(s); doc.setTextColor(...C.ink); const L = doc.splitTextToSize(t, W - 2 * M - 5.5); ensure(L.length * lh(s) + 1); doc.setFillColor(...C.acc); doc.circle(M + 1.8, y + s * 0.32 - 0.9, 0.85, 'F'); doc.text(L, M + 5.5, y + s * 0.32); y += L.length * lh(s) + 1.3 };
+      const head = (t, sub) => { ensure(14); para(t, { bold: true, size: 9.4, gap: .3 }); if (sub) para(sub, { color: C.mut, size: 8.2, gap: 1 }) };
 
       section('PERFIL PROFESIONAL');
-      para('Desarrollador Full Stack y Movil enfocado en el diseno y construccion de soluciones de software modulares, escalables y orientadas a la experiencia de usuario. Amplia experiencia en frontend moderno (React, Angular, Tailwind CSS, JavaScript ES6+), backend robusto y APIs RESTful (Python con FastAPI/Django, Node.js, PHP con Laravel y Java) y desarrollo movil nativo para Android utilizando Kotlin y Jetpack Compose con arquitectura MVVM y persistencia local con Room DB (Offline-First). Dominio de bases de datos relacionales y NoSQL (MySQL, SQL Server, MongoDB), empaquetado y estandarizacion con Docker, desarrollo de pruebas unitarias automatizadas (web y Android), control de versiones con Git/GitHub y documentacion tecnica exhaustiva.');
+      para('Desarrollador Full Stack y Móvil (Android) orientado al diseño y construcción de plataformas cliente-servidor seguras, escalables y listas para producción. Especializado en aplicaciones nativas Android con Kotlin, Jetpack Compose (Material 3), Clean Architecture, MVVM, Dagger Hilt, Room Offline-First, Retrofit y Socket.IO, aplicando cifrado en hardware (AndroidKeyStore AES-256-GCM), subida streaming, caché LRU y generación nativa de reportes (.xlsx/.png). Sólida experiencia en backend y web con Node.js/Express, Python (FastAPI, SQLAlchemy 2, Alembic, Pandas), PHP 8.2 (Laravel 12 y arquitectura modular PSR-4), React, Angular y Tailwind CSS sobre MySQL 8, MongoDB y SQLite, respaldado por Docker Compose, GitHub Actions CI/CD y suites de pruebas automatizadas multi-stack.');
 
-      section('HABILIDADES TECNICAS');
-      para('Frontend: React.js, Angular, Tailwind CSS, JavaScript (ES6+), HTML5, CSS3');
-      para('Backend: Python (FastAPI, Django), Node.js, PHP (Laravel), Java, Kotlin');
-      para('Movil: Android SDK Nativo, Jetpack Compose, Persistencia Room (SQLite), MVVM, Offline-First');
-      para('Bases de Datos: MySQL, Microsoft SQL Server, MongoDB, SQLite, Room DB');
-      para('DevOps, QA y Herramientas: Docker (Contenedores), Git, GitHub, Pruebas Unitarias (Web y Android), Documentacion Tecnica (OpenAPI/Swagger), VS Code');
+      section('HABILIDADES TÉCNICAS');
+      para('Móvil (Android Nativo): Kotlin 2, Jetpack Compose (Material 3), Navigation Compose, Clean Architecture, MVVM, Dagger Hilt, Room DB (Offline-First & Migraciones), DataStore, Retrofit 2, OkHttp 4, Socket.IO Client, CameraX, Coil, AndroidKeyStore (AES-256-GCM), FileProvider, R8.');
+      para('Backend & APIs: Node.js, Express, Socket.IO, Multer, Helmet, Python (FastAPI, SQLAlchemy 2, Alembic, Django), PHP 8.2 (Laravel 12, PSR-4 Modular), Java, JWT (HttpOnly / revocación jti), RBAC, Rate Limiting, Webhooks.');
+      para('Frontend & SDKs: Tailwind CSS, JavaScript (ES6+ / ES Modules), React.js, Angular, Jinja2, Blade, HTML5, CSS3, PWA Service Workers (Web Push), decodificación PDF417 (ZXing) y MRZ OCR.');
+      para('Bases de Datos & Analítica: MySQL 8 (transacciones ACID, SELECT ... FOR UPDATE, LONGBLOB), SQLite / Room, MongoDB ($jsonSchema, Aggregation Pipelines, explain), SQL Server, Python Analytics (Pandas, NumPy, Matplotlib, Seaborn, Plotly).');
+      para('DevOps, Seguridad & QA: Docker & Docker Compose, GitHub Actions CI/CD, JUnit 4, Compose UI Tests, Pytest (httpx), PHPUnit 11, pruebas E2E y de concurrencia en Node.js, inspección Magic Bytes/finfo, auditoría inmutable SHA-256, OpenAPI/Swagger, Git/GitHub.');
 
-      section('EXPERIENCIA Y TRAYECTORIA');
-      head('Desarrollador Full Stack & Movil', '2026 - Presente');
+      section('PROYECTOS DESTACADOS - MÓVIL ANDROID FULL-STACK');
+      const projectItem = (title, desc, repo) => {
+        ensure(18);
+        para(title, { bold: true, size: 9.2, gap: 0.4 });
+        para(desc, { size: 8.4, color: C.mut, gap: 0.5 });
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8.2); doc.setTextColor(...C.teal);
+        doc.textWithLink('github.com/' + repo, M, y + 2.5, { url: 'https://github.com/' + repo });
+        y += 5;
+      };
+      projectItem(
+        '1. CTMA Cursos - LMS Android Nativo + API Node.js/MySQL (v2.3)',
+        'App Android (44 archivos .kt: Kotlin 2, Jetpack Compose, Clean Architecture + MVVM, Hilt, Room v6) + backend Node.js/Express/MySQL (10 tablas). Chat grupal y 1 a 1 con notas de voz (.m4a), visor pinch-to-zoom, subida streaming (8 KB), LruCache (20 MB), eliminación N+1, JWT cifrado AES-256-GCM en AndroidKeyStore, OTP, inspección Magic Bytes, exportación nativa Excel (.xlsx) y pruebas JUnit/Compose UI/Node.',
+        'JuanManuelCM3331/Gestor-de-Aprendices'
+      );
+      projectItem(
+        '2. PréstamoLab CTMA - Control Atómico de Préstamos en Tiempo Real (v2.0)',
+        'App Android (36 archivos .kt: Kotlin 2.1, Jetpack Compose, Hilt, Room v2 con MIGRATION_1_2, CameraX, Coil, Socket.IO Client) + API REST/Socket.IO en Node.js/MySQL InnoDB (con fallback SQLite). Transacciones atómicas SELECT ... FOR UPDATE (validadas con prueba de concurrencia [201, 409]), chat multimedia en vivo por préstamo, generación nativa de certificados PNG, RBAC, auditoría y suite E2E.',
+        'JuanManuelCM3331/Gestion-Prestamos-de-Materiales'
+      );
+
+      section('PROYECTOS DESTACADOS - WEB FULL STACK, APIS Y DATOS');
+      projectItem(
+        '3. MediTrack - Gestión Clínica de Medicamentos (FastAPI, SQLAlchemy 2, MySQL, Docker, Pytest)',
+        'Plataforma de tratamientos y adherencia con arquitectura modular en capas, migraciones Alembic, modo asistido para adulto mayor, gestor de pacientes con esquemas en 1 clic, ventana estricta de dosis (±15 min), JWT HttpOnly, rate limiting y 5 suites Pytest.',
+        'JuanManuelCM3331/NewMediTrack'
+      );
+      projectItem(
+        '4. SGA 2.0 - Gestión y Permanencia de Aprendices (Laravel 12, PHP 8.2, Docker, GitHub Actions)',
+        'Migración integral a Laravel 12 (MVC + 7 Services + 7 Repositories + 14 tablas) con motor predictivo de riesgo configurable, auditoría estrictamente inmutable encadenada con SHA-256, UI 100% Tailwind CSS, 5 pipelines CI/CD en GitHub Actions y pruebas PHPUnit 11.',
+        'JuanManuelCM3331/New-Gestion-Aprendices'
+      );
+      projectItem(
+        '5. Youth Employment Bridge - Portal de Empleabilidad (PHP 8.2 Modular, MySQL, MongoDB, Python)',
+        'Arquitectura monolítica modular PSR-4 (11 módulos), verificación PDF417/MRZ, flujo legal y bloqueo para menores (16-17 años), máquina de estados, chat en entrevista, Web Push (Service Worker), seguridad CSP/HSTS/CSRF, capa NoSQL MongoDB ($jsonSchema/pipelines) y analítica KPI en Python.',
+        'JuanManuelCM3331/Youth-Employment-Bridge'
+      );
+      projectItem(
+        '6. Cédula Colombiana API & SDK Universal v2.0 (JS ES Module, PHP 8+ API, PDF417/MRZ, SQLite)',
+        'Ecosistema multi-proyecto con 4 modos de integración (SDK JS con auto-fill, API REST con API Key y Webhooks, motor PHP nativo CedulaParser y widget iframe postMessage) para lectura PDF417, MRZ TD1 (ICAO 9303), cámara en vivo y pistola 2D USB.',
+        'JuanManuelCM3331/Transmutador-Cedula'
+      );
+
+      section('EXPERIENCIA Y LOGROS DE INGENIERÍA');
+      head('Desarrollador Full Stack & Mobile (Android)', '2026 - Presente');
       [
-        'Desarrollo end-to-end de aplicaciones web dinamicas y modulares con React, Angular y Tailwind CSS integradas a servicios backend.',
-        'Diseno y construccion de APIs RESTful seguras y microservicios con Python (FastAPI, Django), Node.js y PHP (Laravel).',
-        'Creacion de aplicaciones moviles nativas para Android con Jetpack Compose y Kotlin, aplicando persistencia local con Room DB bajo arquitectura Offline-First y MVVM.',
-        'Diseno de esquemas, consultas optimizadas e integridad de datos en MySQL, Microsoft SQL Server y MongoDB.',
-        'Contenerizacion de aplicaciones mediante Docker para estandarizar ambientes de desarrollo, pruebas y despliegue continuo.',
-        'Implementacion de pruebas unitarias automatizadas para componentes web y modulos Android, reduciendo incidencias en produccion.',
-        'Elaboracion de documentacion tecnica estructurada (especificaciones OpenAPI, diagramas de arquitectura) y control de versiones con Git/GitHub.'
+        'Diseño y construcción end-to-end de 2 plataformas móviles cliente-servidor para el SENA CTMA (CTMA Cursos LMS y PréstamoLab CTMA) integrando apps Android nativas (Compose, Hilt, Room, CameraX, Socket.IO) con backends Node.js/Express/MySQL.',
+        'Implementación de controles de ciberseguridad y rendimiento: cifrado JWT en AndroidKeyStore (AES-256-GCM), control de concurrencia SQL (SELECT ... FOR UPDATE), eliminación de consultas N+1, subida por streaming (8 KB), validación binaria Magic Bytes/finfo y auditoría inmutable SHA-256.',
+        'Desarrollo de sistemas web, APIs REST, SDKs reutilizables y pipelines de datos con FastAPI/SQLAlchemy, Laravel 12, PHP 8.2 PSR-4, MongoDB y Python (Pandas, NumPy, Plotly).',
+        'Contenerización reproducible con Docker Compose, automatización CI/CD con GitHub Actions (5 workflows) y pruebas automatizadas en JUnit 4, Compose UI, Pytest, PHPUnit 11, E2E y concurrencia.'
       ].forEach(bullet);
 
-      y += 2; head('Proyectos de Software & Formacion Tecnica', '2025');
+      y += 1.5; head('Proyectos de Software & Formación Técnica', '2025');
       [
-        'Construccion de modulos de software aplicando algoritmos eficientes, estructuras de datos y patrones arquitectonicos (MVC, MVVM).',
-        'Diseno de interfaces accesibles, limpias y responsivas enfocadas en la usabilidad y experiencia de usuario (UI/UX).',
-        'Adopcion de flujos colaborativos de trabajo en equipo con Git/GitHub (ramas, pull requests y revision de codigo).'
+        'Construcción de módulos web y móviles aplicando patrones MVC, MVVM, Repository y Service Layer, modelado relacional y documentación técnica (Historias de Usuario, Planes de Pruebas, Riesgos y SemVer).'
       ].forEach(bullet);
 
-      section('EDUCACION Y CERTIFICACIONES');
-      head('Servicio Nacional de Aprendizaje (SENA)', 'Cursando Tecnologia en Analisis y Desarrollo de Software (ADSO)');
+      section('EDUCACIÓN Y CERTIFICACIONES');
+      head('Servicio Nacional de Aprendizaje (SENA)', 'Cursando Tecnología en Análisis y Desarrollo de Software (ADSO)');
       head('Cursos complementarios');
       [
-        'Variables y Estructuras de Control en la Programacion Orientada a Objetos: Java (SENA)',
-        'Conceptualizacion del Lenguaje de Programacion C++ (SENA)'
+        'Variables y Estructuras de Control en la Programación Orientada a Objetos: Java (SENA)',
+        'Conceptualización del Lenguaje de Programación C++ (SENA)'
       ].forEach(bullet);
-      y += 1.5; head('Institucion Educativa Esteban Ochoa', 'Bachiller Tecnico en Operacion de Eventos - Diciembre 2024');
-      head('Servicio Nacional de Aprendizaje (SENA)', 'Tecnico en Operacion de Eventos - Diciembre 2024');
-
-      section('PROYECTOS DESTACADOS');
-      [
-        ['MediTrack (React, Tailwind CSS, JS)', 'JuanManuelCM3331/NewMediTrack'],
-        ['Youth Employment Bridge (PHP, Laravel, MySQL)', 'JuanManuelCM3331/Youth-Employment-Bridge'],
-        ['Gestion de Aprendices (Docker, PHP, MySQL, DevOps)', 'JuanManuelCM3331/New-Gestion-Aprendices'],
-        ['PrestamoLab CTMA (Android, Kotlin, Jetpack Compose, MVVM)', 'Ficha-3223875/Prestamo_Lab_CTMA'],
-        ['ReportaCTMA (Android Offline-First, Room DB, Retrofit, Tests)', 'Ficha-3223875-FormacionCTMA/Laboratorio_Android_FormacionCTMA']
-      ].forEach(([n, u]) => {
-        ensure(10); para(n, { bold: true, gap: 0 }); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...C.acc); doc.textWithLink('github.com/' + u, M, y + 3, { url: 'https://github.com/' + u }); y += 5.5
-      });
+      y += 1.2; head('Institución Educativa Esteban Ochoa', 'Bachiller Técnico en Operación de Eventos - Diciembre 2024');
+      head('Servicio Nacional de Aprendizaje (SENA)', 'Técnico en Operación de Eventos - Diciembre 2024');
       return doc;
     }
 
@@ -1076,7 +1256,7 @@
 
     // tilt
     document.querySelectorAll('.tilt').forEach(el => {
-      el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg) scale(1.03)` });
+      el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) scale(1.02)` });
       el.addEventListener('pointerleave', () => el.style.transform = '')
     });
 
@@ -1100,12 +1280,14 @@
 
     // terminal interactiva
     const C = {
-      help: 'comandos disponibles: about, skills, stack, proyectos, devops, contacto, clear',
-      about: 'Juan M. Cardona · Desarrollador Full Stack & Mobile (Android) · Itagüí, Antioquia\nEnfocado en soluciones de software de alto impacto, rendimiento y clean code.',
-      skills: 'FRONTEND: React, Angular, Tailwind CSS, JavaScript ES6+, HTML5, CSS3\nBACKEND: Python (FastAPI, Django), Node.js, PHP (Laravel), Java, Kotlin\nMÓVIL: Android SDK, Jetpack Compose, Kotlin, Room DB (Offline-First)\nBASES DE DATOS: MySQL, SQL Server, MongoDB, SQLite, Room\nDEVOPS & QA: Docker (Contenedores), Git/GitHub, Tests Unitarios, Documentación Técnica',
-      stack: 'Ecosistema: React · Angular · Tailwind · Node.js · Python · FastAPI · Django · Laravel · Java · Kotlin · Jetpack Compose · Room · MySQL · SQL Server · MongoDB · SQLite · Docker · Git · Jest/Tests',
-      proyectos: '1. MediTrack (React, Tailwind, Web)\n2. Youth Employment Bridge (PHP, Laravel, MySQL)\n3. Gestión de Aprendices (Docker, PHP, DevOps)\n4. PréstamoLab CTMA (Android, Kotlin, Jetpack Compose)\n5. ReportaCTMA (Android, Room, Tests Unitarios, Retrofit)',
-      devops: 'Docker: Contenerización de microservicios y apps\nGit/GitHub: GitFlow, PRs y revisiones de código\nQA: Pruebas unitarias en Android y Web\nDocs: Documentación técnica y OpenAPI/Swagger',
+      help: 'comandos disponibles: about, mobile, proyectos, skills, stack, seguridad, devops, contacto, clear',
+      about: 'Juan M. Cardona · Desarrollador Full Stack & Mobile (Android Nativo) · Itagüí, Antioquia\nEspecialista en sistemas cliente-servidor (Android Compose/Hilt/Room + Node.js/FastAPI/Laravel/MySQL/Docker).',
+      mobile: '=== APPS ANDROID FULL-STACK (SENA CTMA) ===\n1. CTMA Cursos v2.3 (44 .kt) -> Clean Architecture, MVVM, Hilt, Room v6, Retrofit, Node.js/Express/MySQL (10 tablas)\n   Logros: AES-256-GCM en AndroidKeyStore, OTP, chat grupal/1-a-1 con voz (.m4a), visor zoom, streaming 8 KB, LruCache, N+1 fix, Excel (.xlsx).\n   Repo: github.com/JuanManuelCM3331/Gestor-de-Aprendices\n\n2. PréstamoLab CTMA v2.0 (36 .kt) -> Jetpack Compose, Hilt, Room v2 (MIGRATION_1_2), CameraX, Coil, Socket.IO, Node.js/MySQL\n   Logros: Concurrencia atómica SELECT ... FOR UPDATE ([201, 409]), chat real-time por préstamo, certificado PNG, RBAC y suite E2E.\n   Repo: github.com/JuanManuelCM3331/Gestion-Prestamos-de-Materiales',
+      proyectos: 'MÓVIL ANDROID + API:\n1. CTMA Cursos (Kotlin, Compose, Hilt, Room, Node.js, MySQL)\n2. PréstamoLab CTMA (Kotlin, Compose, Hilt, Socket.IO, CameraX, MySQL)\n\nWEB FULL STACK, APIS & DATOS:\n3. MediTrack (Python, FastAPI, SQLAlchemy 2, Alembic, MySQL, Docker, Pytest)\n4. SGA 2.0 (Laravel 12, PHP 8.2, Tailwind, SHA-256 Audit, Docker, 5 CI/CD)\n5. Youth Employment Bridge (PHP 8.2 PSR-4, MySQL, Web Push, MongoDB, Pandas/Plotly)\n6. Cédula Colombiana API & SDK (JS ES Module, PHP 8+, PDF417/MRZ OCR, SQLite)',
+      skills: 'ANDROID NATIVO: Kotlin 2, Jetpack Compose, Clean Architecture, MVVM, Dagger Hilt, Room, DataStore, Retrofit, Socket.IO, CameraX, AndroidKeyStore\nBACKEND: Node.js (Express, Socket.IO), Python (FastAPI, SQLAlchemy, Alembic, Django), PHP 8.2 (Laravel 12, PSR-4), Java\nFRONTEND & SDK: Tailwind CSS, JS ES6+/Modules, React, Angular, Jinja2, Blade, PWA Push, PDF417/MRZ\nDATOS: MySQL 8 (ACID/FOR UPDATE/LONGBLOB), SQLite/Room, MongoDB ($jsonSchema/Pipelines), SQL Server, Pandas/Plotly\nDEVOPS & QA: Docker Compose, GitHub Actions CI/CD, JUnit 4, Compose UI, Pytest, PHPUnit 11, Node E2E',
+      stack: 'Kotlin · Compose · Hilt · Room · Socket.IO · CameraX · Node.js · Express · Python · FastAPI · SQLAlchemy · Laravel 12 · PHP 8.2 · React · Angular · Tailwind · MySQL · MongoDB · SQLite · Docker · GitHub Actions',
+      seguridad: '• AndroidKeyStore (AES-256-GCM) + exclusión de backups + limpieza caché al logout\n• JWT HttpOnly y revocación jti + recuperación OTP + Rate Limiting\n• Inspección binaria Magic Bytes (Node) y finfo MIME (PHP)\n• Transacciones atómicas SELECT ... FOR UPDATE (anti-condición de carrera)\n• Auditoría inmutable encadenada SHA-256 + cabeceras CSP/HSTS/CSRF',
+      devops: 'Docker & Compose: Imágenes optimizadas no-root y plug-and-play (MediTrack, SGA 2.0, YEB)\nCI/CD: 5 workflows en GitHub Actions (validación, Docker build, artifacts, pipeline)\nQA Multi-Stack: JUnit 4, Compose UI, Pytest, PHPUnit 11, Node E2E y pruebas de concurrencia',
       contacto: 'Email: juanma3331@gmail.com | GitHub: github.com/JuanManuelCM3331 | LinkedIn: Juan Manuel Cardona Molina',
       hobby: 'Explorar nuevas tecnologías, videojuegos de estrategia y automatizar todo lo posible'
     };
