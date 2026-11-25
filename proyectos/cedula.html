@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cédula API & SDK · Proyecto | Juan M. Cardona</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --fg: #16161a;
+      --mut: #6b6b76;
+      --card: #ffffffcc;
+      --bd: #16161a1f;
+      --a: #6d28d9;
+      --b: #0891b2;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b0b10;
+        --fg: #ecece8;
+        --mut: #9a9aa8;
+        --card: #14141cb3;
+        --bd: #ffffff1a;
+        --a: #a78bfa;
+        --b: #22d3ee;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b0b10;
+      --fg: #ecece8;
+      --mut: #9a9aa8;
+      --card: #14141cb3;
+      --bd: #ffffff1a;
+      --a: #a78bfa;
+      --b: #22d3ee;
+      color-scheme: dark
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f6f5f1;
+      --fg: #16161a;
+      --mut: #6b6b76;
+      --card: #ffffffcc;
+      --bd: #16161a1f;
+      --a: #6d28d9;
+      --b: #0891b2;
+      color-scheme: light
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      overflow-x: hidden
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace }
+    .ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+    .grad { background: linear-gradient(90deg, var(--a), var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent }
+    .card { background: var(--card); border: 1px solid var(--bd); backdrop-filter: blur(10px); border-radius: 1.25rem }
+    .phone-frame {
+      position: relative;
+      padding: .6rem;
+      border-radius: 2rem;
+      background: linear-gradient(155deg, color-mix(in srgb, var(--fg) 14%, var(--card)), var(--card));
+      border: 2px solid color-mix(in srgb, var(--fg) 18%, var(--bd));
+      box-shadow: 0 20px 45px -24px rgba(0, 0, 0, .55);
+      cursor: zoom-in;
+      transition: transform .22s ease, border-color .22s ease
+    }
+    .phone-frame:hover { transform: translateY(-4px); border-color: var(--a) }
+    .phone-notch {
+      width: 3.4rem;
+      height: .28rem;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--fg) 25%, transparent);
+      margin: .1rem auto .45rem
+    }
+    #glow {
+      position: fixed; width: 420px; height: 420px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, var(--a), transparent 65%); opacity: .16;
+      transform: translate(-50%, -50%); z-index: 0
+    }
+    canvas#bg { position: fixed; inset: 0; z-index: 0; opacity: .45 }
+    main, header, footer { position: relative; z-index: 1 }
+
+    .lb-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(6, 6, 12, .88);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.25rem;
+      opacity: 0; pointer-events: none; transition: opacity .2s ease
+    }
+    .lb-backdrop.open { opacity: 1; pointer-events: auto }
+    .lb-img { max-height: 78vh; max-width: 92vw; border-radius: 1rem; border: 1px solid rgba(255,255,255,.15) }
+  </style>
+</head>
+
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" /><path d="M12 18h.01" /></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" /><path d="M8.5 2h7" /><path d="M7 16h10" /></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol>
+      <symbol id="i-brief" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></symbol>
+      <symbol id="i-id" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2" /><circle cx="8" cy="11" r="2" /><path d="M14 10h4" /><path d="M14 14h4" /><path d="M5.5 16c.6-1.2 1.5-1.8 2.5-1.8s1.9.6 2.5 1.8" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></symbol>
+      <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 18a6 6 0 0 0 0-12v12z" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></symbol>
+      <symbol id="i-chev-l" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6" /></symbol>
+      <symbol id="i-chev-r" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" /></symbol>
+    </defs>
+  </svg>
+
+  <canvas id="bg"></canvas>
+  <div id="glow"></div>
+
+  <nav class="fixed top-0 inset-x-0 z-50 flex justify-center"
+    style="padding-top:calc(env(safe-area-inset-top,0px) + .75rem)">
+    <div class="card flex items-center gap-1 px-2 py-1.5 text-sm mono">
+      <a href="../index.html#proyectos" class="px-3 py-1 rounded-full hover:bg-[var(--bd)] inline-flex items-center gap-1.5"><svg class="ic w-3.5 h-3.5"><use href="#i-back" /></svg>cv</a>
+      <a href="#capturas" class="px-3 py-1 rounded-full hover:bg-[var(--bd)]">capturas</a>
+      <a href="#arquitectura" class="px-3 py-1 rounded-full hover:bg-[var(--bd)]">arquitectura</a>
+      <a href="https://github.com/JuanManuelCM3331/Transmutador-Cedula" target="_blank" rel="noopener" class="px-3 py-1 rounded-full hover:bg-[var(--bd)] hidden sm:block">github ↗</a>
+      <button id="th" class="px-3 py-1 rounded-full hover:bg-[var(--bd)]" aria-label="Cambiar tema"><svg class="ic w-4 h-4"><use href="#i-contrast" /></svg></button>
+    </div>
+  </nav>
+
+  <header class="max-w-6xl mx-auto px-6 pt-28 pb-10">
+    <a href="../index.html#proyectos" class="mono text-xs text-[var(--mut)] hover:text-[var(--fg)] inline-flex items-center gap-1.5 mb-5">
+      <svg class="ic w-3.5 h-3.5"><use href="#i-back" /></svg>Volver a Proyectos destacados
+    </a>
+
+    <div class="card p-6 sm:p-8">
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+        <div class="flex items-start gap-4">
+          <div class="p-3.5 rounded-2xl border border-[var(--bd)] text-[var(--a)] shrink-0">
+            <svg class="ic w-8 h-8"><use href="#i-id" /></svg>
+          </div>
+          <div>
+            <p class="mono text-xs uppercase tracking-wider text-[var(--a)] font-semibold">API REST + SDK Universal Multi-Proyecto · v2.0 · GPLv3</p>
+            <h1 class="text-3xl sm:text-5xl font-bold leading-tight mt-1">Cédula Colombiana API & SDK (Transmutador-Cedula)</h1>
+            <p class="text-[var(--mut)] text-base mt-3 max-w-3xl leading-relaxed">Ecosistema ligero y agnóstico de framework para escanear, decodificar, validar y almacenar Cédula Amarilla, Cédula Digital Policarbonato y Tarjeta de Identidad vía PDF417, MRZ ICAO 9303 y OCR.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
+          <a href="https://github.com/JuanManuelCM3331/Transmutador-Cedula" target="_blank" rel="noopener"
+            class="px-5 py-3 rounded-full text-sm font-semibold text-white text-center whitespace-nowrap"
+            style="background:linear-gradient(90deg,var(--a),var(--b))">Ver repositorio en GitHub ↗</a>
+          <a href="#capturas"
+            class="card px-5 py-2.5 !rounded-full text-xs mono font-semibold text-center whitespace-nowrap hover:border-[var(--a)] transition">Ver capturas reales ↓</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7">
+        <div class="rounded-xl border border-[var(--bd)] px-4 py-3">
+          <div class="text-xl sm:text-2xl font-bold grad">4 modos</div>
+          <div class="mono text-[11px] text-[var(--mut)]">SDK · API · PHP · Embed</div>
+        </div><div class="rounded-xl border border-[var(--bd)] px-4 py-3">
+          <div class="text-xl sm:text-2xl font-bold grad">PDF417</div>
+          <div class="mono text-[11px] text-[var(--mut)]">+ MRZ TD1 OCR</div>
+        </div><div class="rounded-xl border border-[var(--bd)] px-4 py-3">
+          <div class="text-xl sm:text-2xl font-bold grad">JSON / SQLite</div>
+          <div class="mono text-[11px] text-[var(--mut)]">driver configurable</div>
+        </div><div class="rounded-xl border border-[var(--bd)] px-4 py-3">
+          <div class="text-xl sm:text-2xl font-bold grad">Webhooks</div>
+          <div class="mono text-[11px] text-[var(--mut)]">CORS · API Key</div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2 mono text-xs">
+        <span class="px-3 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img src="https://skillicons.dev/icons?i=js" class="w-3.5 h-3.5 rounded-sm" alt="JS ES Module SDK" />JS ES Module SDK</span><span class="px-3 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img src="https://skillicons.dev/icons?i=php" class="w-3.5 h-3.5 rounded-sm" alt="PHP 8+ API REST" />PHP 8+ API REST</span><span class="px-3 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5"><img src="https://skillicons.dev/icons?i=sqlite" class="w-3.5 h-3.5 rounded-sm" alt="SQLite / JSON" />SQLite / JSON</span><span class="px-3 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5">PDF417 · MRZ ICAO 9303</span><span class="px-3 py-1 rounded-full border border-[var(--bd)] inline-flex items-center gap-1.5">Webhooks · Widget iframe</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 pb-20 space-y-14">
+
+    <section id="capturas">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+          <p class="mono text-xs text-[var(--a)] uppercase tracking-wider mb-1">DEMO VISUAL REAL</p>
+          <h2 class="text-2xl sm:text-3xl font-bold">Capturas reales en ejecución (Apache/PHP + SDK JS)</h2>
+        </div>
+        <p class="mono text-xs text-[var(--mut)]">Haz clic en cualquier captura para ampliarla</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+      <figure class="card overflow-hidden flex flex-col">
+        <div class="flex items-center gap-1.5 px-3.5 py-2.5 border-b border-[var(--bd)] text-[11px] mono text-[var(--mut)]">
+          <i class="w-2.5 h-2.5 rounded-full bg-red-400/80"></i>
+          <i class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></i>
+          <i class="w-2.5 h-2.5 rounded-full bg-green-400/80"></i>
+          <span class="ml-2 truncate">localhost/Cedula_api · API REST + JS ES Module SDK</span>
+        </div>
+        <button type="button" class="js-lb group block w-full overflow-hidden bg-black/5 cursor-zoom-in" data-idx="0" aria-label="Ampliar captura: Interfaz de Captura Multi-Modal">
+          <img src="../assets/screenshots/cedula/01-escaner.png" alt="Interfaz de Captura Multi-Modal" loading="lazy" class="w-full aspect-[16/10] object-cover object-top block group-hover:scale-[1.02] transition-transform duration-300" />
+        </button>
+        <figcaption class="p-4">
+          <p class="font-semibold text-sm">Interfaz de Captura Multi-Modal</p>
+          <p class="text-xs text-[var(--mut)] mt-1 leading-relaxed">Soporte para imagen/Drag & Drop/Ctrl+V, cámara en vivo y pistola lectora 2D USB (HID).</p>
+        </figcaption>
+      </figure>
+    
+      <figure class="card overflow-hidden flex flex-col">
+        <div class="flex items-center gap-1.5 px-3.5 py-2.5 border-b border-[var(--bd)] text-[11px] mono text-[var(--mut)]">
+          <i class="w-2.5 h-2.5 rounded-full bg-red-400/80"></i>
+          <i class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></i>
+          <i class="w-2.5 h-2.5 rounded-full bg-green-400/80"></i>
+          <span class="ml-2 truncate">localhost/Cedula_api · API REST + JS ES Module SDK</span>
+        </div>
+        <button type="button" class="js-lb group block w-full overflow-hidden bg-black/5 cursor-zoom-in" data-idx="1" aria-label="Ampliar captura: Decodificación MRZ TD1 Verificada">
+          <img src="../assets/screenshots/cedula/02-resultado.png" alt="Decodificación MRZ TD1 Verificada" loading="lazy" class="w-full aspect-[16/10] object-cover object-top block group-hover:scale-[1.02] transition-transform duration-300" />
+        </button>
+        <figcaption class="p-4">
+          <p class="font-semibold text-sm">Decodificación MRZ TD1 Verificada</p>
+          <p class="text-xs text-[var(--mut)] mt-1 leading-relaxed">Extracción estructurada de documento, nombres, fecha de nacimiento, edad y exportación JSON/CSV.</p>
+        </figcaption>
+      </figure>
+    
+      <figure class="card overflow-hidden flex flex-col md:col-span-2 lg:col-span-1">
+        <div class="flex items-center gap-1.5 px-3.5 py-2.5 border-b border-[var(--bd)] text-[11px] mono text-[var(--mut)]">
+          <i class="w-2.5 h-2.5 rounded-full bg-red-400/80"></i>
+          <i class="w-2.5 h-2.5 rounded-full bg-yellow-400/80"></i>
+          <i class="w-2.5 h-2.5 rounded-full bg-green-400/80"></i>
+          <span class="ml-2 truncate">localhost/Cedula_api · API REST + JS ES Module SDK</span>
+        </div>
+        <button type="button" class="js-lb group block w-full overflow-hidden bg-black/5 cursor-zoom-in" data-idx="2" aria-label="Ampliar captura: Auto-fill en Vivo & Hub de Integración">
+          <img src="../assets/screenshots/cedula/03-integracion.png" alt="Auto-fill en Vivo & Hub de Integración" loading="lazy" class="w-full aspect-[16/10] object-cover object-top block group-hover:scale-[1.02] transition-transform duration-300" />
+        </button>
+        <figcaption class="p-4">
+          <p class="font-semibold text-sm">Auto-fill en Vivo & Hub de Integración</p>
+          <p class="text-xs text-[var(--mut)] mt-1 leading-relaxed">Demostración interactiva de fillFormWithCedula() y snippets listos para SDK JS, API REST y widget iframe.</p>
+        </figcaption>
+      </figure>
+    
+  </div>
+    </section>
+
+    <section id="arquitectura">
+      <div class="mb-6">
+        <p class="mono text-xs text-[var(--a)] uppercase tracking-wider mb-1">INGENIERÍA Y DETALLE TÉCNICO</p>
+        <h2 class="text-2xl sm:text-3xl font-bold">Arquitectura, seguridad y <span class="grad">pruebas</span></h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card p-6 text-sm">
+    <p class="mono text-xs font-semibold uppercase tracking-wider mb-3" style="color:var(--a)">4 Modos de Integración Universal</p>
+    <ul class="space-y-2 text-[var(--mut)]"><li class="flex items-start gap-2"><svg class="ic w-4 h-4 shrink-0 mt-0.5" style="color:var(--a)"><use href="#i-check" /></svg><span><strong>SDK JavaScript ES Module (<code class="mono text-xs">cedula-sdk.js</code>):</strong> Agnóstico de framework (React, Vue, Angular, Astro o HTML puro) con auto-llenado inteligente de formularios.</span></li><li class="flex items-start gap-2"><svg class="ic w-4 h-4 shrink-0 mt-0.5" style="color:var(--a)"><use href="#i-check" /></svg><span><strong>API REST PHP 8+ (<code class="mono text-xs">api.php</code>):</strong> Endpoints <code class="mono text-xs">health</code>, <code class="mono text-xs">parse</code>, <code class="mono text-xs">save</code>, <code class="mono text-xs">list</code>, <code class="mono text-xs">export</code> con CORS, CSRF / API Key (<code class="mono text-xs">X-API-Key</code> / Bearer) y Webhooks.</span></li><li class="flex items-start gap-2"><svg class="ic w-4 h-4 shrink-0 mt-0.5" style="color:var(--a)"><use href="#i-check" /></svg><span><strong>Motor PHP nativo & Widget embebible:</strong> Clase <code class="mono text-xs">CedulaParser</code> importable en backend y vista <code class="mono text-xs">?mode=embed</code> por <code class="mono text-xs">window.postMessage</code>.</span></li></ul>
+  </div><div class="card p-6 text-sm">
+    <p class="mono text-xs font-semibold uppercase tracking-wider mb-3" style="color:var(--b)">Captura, Validación y Persistencia</p>
+    <ul class="space-y-2 text-[var(--mut)]"><li class="flex items-start gap-2"><svg class="ic w-4 h-4 shrink-0 mt-0.5" style="color:var(--b)"><use href="#i-check" /></svg><span><strong>Lectura óptica robusta:</strong> Código de barras 2D PDF417, zona MRZ TD1 (ICAO 9303) con validación de dígitos de control, respaldo OCR y tolerancia a pistolas USB sin bytes nulos.</span></li><li class="flex items-start gap-2"><svg class="ic w-4 h-4 shrink-0 mt-0.5" style="color:var(--b)"><use href="#i-check" /></svg><span><strong>Almacenamiento dual:</strong> Driver seleccionable por variables de entorno entre archivos JSON cero-configuración y base de datos SQLite protegida con <code class="mono text-xs">.htaccess</code>.</span></li></ul>
+  </div>
+      </div>
+    </section>
+
+    <!-- Navegación entre paneles de proyectos -->
+    <nav class="card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 mono text-xs" aria-label="Navegación entre proyectos">
+      <a href="yeb.html" class="px-4 py-2 rounded-full border border-[var(--bd)] hover:border-[var(--a)] transition inline-flex items-center gap-1.5">
+        <svg class="ic w-3.5 h-3.5"><use href="#i-chev-l" /></svg><span>Anterior: Youth Employment Bridge</span>
+      </a>
+      <a href="../index.html#proyectos" class="px-4 py-2 rounded-full font-semibold text-white" style="background:linear-gradient(90deg,var(--a),var(--b))">
+        ← Volver al CV
+      </a>
+      <a href="ctma-cursos.html" class="px-4 py-2 rounded-full border border-[var(--bd)] hover:border-[var(--a)] transition inline-flex items-center gap-1.5">
+        <span>Siguiente: CTMA Cursos</span><svg class="ic w-3.5 h-3.5"><use href="#i-chev-r" /></svg>
+      </a>
+    </nav>
+
+  </main>
+
+  <!-- Lightbox de capturas -->
+  <div id="lb" class="lb-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="flex flex-col items-center max-w-5xl w-full">
+      <div class="w-full flex items-center justify-between text-white mb-3 px-2">
+        <div>
+          <p id="lb-title" class="font-bold text-base"></p>
+          <p id="lb-cap" class="text-xs text-white/75"></p>
+        </div>
+        <button id="lb-close" type="button" class="p-2 rounded-full border border-white/20 hover:bg-white/15 text-white" aria-label="Cerrar imagen">
+          <svg class="ic w-5 h-5"><use href="#i-x" /></svg>
+        </button>
+      </div>
+      <div class="relative flex items-center justify-center w-full gap-3">
+        <button id="lb-prev" type="button" class="p-2.5 rounded-full border border-white/20 hover:bg-white/15 text-white shrink-0" aria-label="Anterior"><svg class="ic w-5 h-5"><use href="#i-chev-l" /></svg></button>
+        <img id="lb-img" src="" alt="" class="lb-img shadow-2xl" />
+        <button id="lb-next" type="button" class="p-2.5 rounded-full border border-white/20 hover:bg-white/15 text-white shrink-0" aria-label="Siguiente"><svg class="ic w-5 h-5"><use href="#i-chev-r" /></svg></button>
+      </div>
+      <p id="lb-count" class="mono text-xs text-white/60 mt-3"></p>
+    </div>
+  </div>
+
+  <footer class="text-center py-8 mono text-xs text-[var(--mut)]">© 2026 Juan M. Cardona · Cédula API & SDK</footer>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    const R = document.documentElement;
+    try { const saved = localStorage.getItem('cv-theme'); if (saved) R.dataset.theme = saved } catch (_) { }
+    $('#th').onclick = () => {
+      const isDark = R.dataset.theme === 'dark' || (!R.dataset.theme && matchMedia('(prefers-color-scheme:dark)').matches);
+      const next = isDark ? 'light' : 'dark';
+      R.dataset.theme = next;
+      try { localStorage.setItem('cv-theme', next) } catch (_) { }
+    };
+
+    const SHOTS = [{"src":"../assets/screenshots/cedula/01-escaner.png","label":"Interfaz de Captura Multi-Modal","caption":"Soporte para imagen/Drag & Drop/Ctrl+V, cámara en vivo y pistola lectora 2D USB (HID)."},{"src":"../assets/screenshots/cedula/02-resultado.png","label":"Decodificación MRZ TD1 Verificada","caption":"Extracción estructurada de documento, nombres, fecha de nacimiento, edad y exportación JSON/CSV."},{"src":"../assets/screenshots/cedula/03-integracion.png","label":"Auto-fill en Vivo & Hub de Integración","caption":"Demostración interactiva de fillFormWithCedula() y snippets listos para SDK JS, API REST y widget iframe."}];
+    const lb = $('#lb'); let cur = 0;
+    function showLb(i) {
+      cur = (i + SHOTS.length) % SHOTS.length;
+      const s = SHOTS[cur];
+      $('#lb-img').src = s.src;
+      $('#lb-img').alt = s.label;
+      $('#lb-title').textContent = s.label;
+      $('#lb-cap').textContent = s.caption;
+      $('#lb-count').textContent = (cur + 1) + ' / ' + SHOTS.length;
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLb() {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.js-lb').forEach(b => b.addEventListener('click', () => showLb(+b.dataset.idx)));
+    $('#lb-close').onclick = closeLb;
+    $('#lb-prev').onclick = () => showLb(cur - 1);
+    $('#lb-next').onclick = () => showLb(cur + 1);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb() });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') showLb(cur - 1);
+      if (e.key === 'ArrowRight') showLb(cur + 1);
+    });
+
+    addEventListener('pointermove', e => { const g = $('#glow'); g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px' });
+    const cv = $('#bg'), cx = cv.getContext('2d'); let W, H, P = [], m = { x: -999, y: -999 };
+    function rs() { W = cv.width = innerWidth; H = cv.height = innerHeight; P = Array.from({ length: Math.min(48, W / 24 | 0) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: Math.random() - .5, vy: Math.random() - .5 })) }
+    rs(); addEventListener('resize', rs); addEventListener('pointermove', e => { m.x = e.clientX; m.y = e.clientY });
+    (function d() {
+      cx.clearRect(0, 0, W, H); const col = getComputedStyle(R).getPropertyValue('--a').trim() || '#a78bfa'; cx.fillStyle = cx.strokeStyle = col;
+      P.forEach((p, i) => {
+        p.x += p.vx * .35; p.y += p.vy * .35; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+        const dx = p.x - m.x, dy = p.y - m.y, dm = Math.hypot(dx, dy); if (dm < 120) { p.x += dx / dm * 1.8; p.y += dy / dm * 1.8 }
+        cx.globalAlpha = .7; cx.beginPath(); cx.arc(p.x, p.y, 1.5, 0, 7); cx.fill();
+        for (let j = i + 1; j < P.length; j++) { const q = P[j], l = Math.hypot(p.x - q.x, p.y - q.y); if (l < 110) { cx.globalAlpha = .15 * (1 - l / 110); cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(q.x, q.y); cx.stroke() } }
+      });
+      requestAnimationFrame(d)
+    })();
+  </script>
+</body>
+
+</html>
