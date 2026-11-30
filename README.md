@@ -1,7 +1,7 @@
 # Juan M. Cardona · Desarrollador Full Stack Junior
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=26&duration=3000&pause=1000&color=6D28D9&center=true&vCenter=true&width=700&lines=Desarrollador+Full+Stack+Junior;Frontend+y+Backend+Web%3A+React%2C+Tailwind%2C+Node.js;Python+(FastAPI%2C+Django)+%7C+PHP+(Laravel);Bases+de+Datos%3A+MySQL%2C+MongoDB+%7C+Docker+%7C+Android" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=26&duration=3000&pause=1000&color=6D28D9&center=true&vCenter=true&width=700&lines=Desarrollador+Full+Stack+Junior;Frontend+y+Backend+Web%3A+React%2C+Tailwind%2C+Node.js;Python+(FastAPI)+%7C+PHP+(Laravel);Bases+de+Datos%3A+MySQL%2C+MongoDB+%7C+Docker+%7C+Android" alt="Typing SVG" />
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 **Desarrollador Full Stack Junior** en formación en el SENA (Tecnología en Análisis y Desarrollo de Software), enfocado en crear aplicaciones web completas, claras y funcionales tanto en la parte visual como en el servidor:
 
 - **Desarrollo Web (Frontend):** Interfaces modernas y adaptables a cualquier dispositivo con **HTML5, CSS3, JavaScript, React y Tailwind CSS**.
-- **Desarrollo Backend (Servidor):** Lógica de servidor, creación de servicios web (APIs), inicio de sesión seguro y comunicación en tiempo real con **Node.js, Python (FastAPI y Django), PHP (Laravel) y Java**.
+- **Desarrollo Backend (Servidor):** Lógica de servidor, creación de servicios web (APIs), inicio de sesión seguro y comunicación en tiempo real con **Node.js, Python (FastAPI), PHP (Laravel) y Java**.
 - **Bases de Datos y Análisis de Datos:** Organización y manejo seguro de información en **MySQL, SQL Server, SQLite y MongoDB**, además de reportes y análisis de datos con **Python**.
 - **Desarrollo Móvil (Complementario):** Experiencia creando aplicaciones para **Android con Kotlin y Jetpack Compose**, conectadas a servidores y con acceso sin internet.
 - **Herramientas y Calidad:** Control de versiones con **Git y GitHub**, entornos con **Docker**, automatización en **GitHub Actions**, pruebas automatizadas y pruebas de APIs con **Postman**.
@@ -60,13 +60,13 @@
 ## 🛠️ Stack Tecnológico
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,react,tailwind,nodejs,py,fastapi,django,laravel,php,java,kotlin,androidstudio,mysql,mongodb,sqlite,docker,githubactions,git,github,postman,vscode&perline=12" alt="Stack Tecnológico Completo" />
+  <img src="https://skillicons.dev/icons?i=html,css,js,react,tailwind,nodejs,py,fastapi,laravel,php,java,kotlin,androidstudio,mysql,mongodb,sqlite,docker,githubactions,git,github,postman,vscode&perline=11" alt="Stack Tecnológico Completo" />
 </p>
 
 | Área | Tecnologías y Herramientas |
 | :--- | :--- |
 | **Frontend (Web)** | HTML5, CSS3, JavaScript, React, Tailwind CSS |
-| **Backend (Servidor)** | Node.js, Python (FastAPI, Django), PHP (Laravel), Java |
+| **Backend (Servidor)** | Node.js, Python (FastAPI), PHP (Laravel), Java |
 | **Bases de Datos y Datos** | MySQL, SQL Server, SQLite, MongoDB, Análisis de datos con Python |
 | **Móvil (Complementario)** | Android, Kotlin, Jetpack Compose |
 | **Herramientas y Calidad** | Git, GitHub, Docker, GitHub Actions, Pruebas automatizadas, Postman |
